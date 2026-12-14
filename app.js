@@ -86,6 +86,45 @@ viewer.addEventListener("close", () => {
   if (viewerTrigger?.isConnected) viewerTrigger.focus();
 });
 
+
+function homeSection(title, body, href, label) {
+  return `<section class="wrap editorial"><h2>${escapeHtml(title)}</h2>${body}<a class="text-link" href="#${href}">${escapeHtml(label)} ${arrow}</a></section>`;
+}
+
+function homeFeatures() {
+  const h = content.homepage;
+  const research = content.researchProjects.find(p => p.id === h.research);
+  const award = content.exhibitionsAndAwards.find(a => a.id === h.award);
+  const works = h.selected.map(id => content.artworks.find(a => a.id === id)).filter(Boolean);
+  const pillars = [
+    ["EXPRESS", "Art & Emotion", "Exploring human emotions through color, light, composition, and visual expression.", "portfolio", "Art Portfolio"],
+    ["UNDERSTAND", "Mind & Science", "Exploring mental fatigue, brain activation, and human experience through neuroscience.", "research", "Neuroscience & Art"],
+    ["CONNECT", "Humanity & Care", "Learning through hospital volunteering, personal reflection, and community engagement.", "journal", "Hospital Journal"]
+  ];
+  return homeSection("Making the Invisible Visible.", `<p class="eyebrow">My mission</p><p>${escapeHtml(h.mission)}</p><ul class="tags">${profile.values.map(v => `<li>${escapeHtml(v)}</li>`).join("")}</ul>`, "my-story", "Meet Emma") +
+    `<section class="wrap editorial"><h2>Art. Science. Humanity.</h2><div class="triptych">${pillars.map(([verb,title,copy,id,label]) => `<article><p class="eyebrow">${verb}</p><h3>${title}</h3><p>${copy}</p><a href="#${id}">${label}</a>${id === "journal" ? ' · <a href="#community">Community &amp; Impact</a>' : ""}</article>`).join("")}</div></section>` +
+    homeSection("Selected Artworks", `<div class="triptych">${works.map(a => `<a class="selected-art" href="${artworkUrl(a)}">${artworkImage(a)}<h3>${escapeHtml(a.title)}</h3></a>`).join("")}</div>`, "portfolio", "Visit the portfolio") +
+    (research ? homeSection("Exploring the Fatigued Mind.", `<p class="eyebrow">${escapeHtml(research.period)} · ${escapeHtml(research.category)}</p><h3>${escapeHtml(research.title)}</h3><p>${escapeHtml(research.description)}</p><p>25 original participants · 90-minute fatigue task · 9 cortical regions</p>`, "research", "Explore the research") : "") +
+    (award ? homeSection("Honors & Recognition", `<p class="eyebrow">Regional award · 2026</p><h3>${escapeHtml(award.title)}</h3><p>${escapeHtml(award.description)}</p>`, "exhibitions", "Awards and exhibitions") : "");
+}
+
+function journalHighlights() {
+  const recent = [...content.hospitalJournal].sort((a,b) => b.date.localeCompare(a.date)).slice(0,3);
+  return homeSection("Beyond the White Hallways.", `<p>Personal observations and reflections from hospital volunteering.</p><div class="triptych">${recent.map(j => `<article><time>${dateLabel(j.date)}</time><h3><a href="#journal/${encodeURIComponent(j.date)}">${escapeHtml(j.title)}</a></h3></article>`).join("")}</div>`, "journal", "Read the hospital journal");
+}
+
+function researchCharts(project) {
+  return content.researchFigures.filter(f => f.projectId === project.id).map(f =>
+    `<section><h3>Scientific Data Visualization</h3><div class="charts">${["r","t"].map((metric,i) => {
+      const extent = Math.ceil(Math.max(...f.rows.map(row => Math.abs(row[i+1]))) * 2)/2 || 1;
+      return `<figure class="research-chart"><h4>Mean ${metric}-values</h4><dl>${f.rows.map(row => {
+        const v = row[i+1], width = Math.abs(v) / extent * 50;
+        return `<div><dt>${escapeHtml(row[0])}</dt><dd><span class="plot" aria-hidden="true"><i style="left:${v < 0 ? 50-width : 50}%;width:${width}%"></i></span><span>${v.toFixed(2)}</span></dd></div>`;
+      }).join("")}</dl><figcaption>Regional means from the ${i ? "task contrast" : "fatigue correlation"} map. The center line marks zero. Scale −${extent} to +${extent}. Source: ${escapeHtml(f.source)}</figcaption></figure>`;
+    }).join("")}</div></section>`
+  ).join("");
+}
+
 function renderHome() {
   const featured = content.artworks.find(artwork => artwork.id === profile.featuredArtworkId);
   const [firstLine, ...subtitle] = profile.subtitle.split(" ");
@@ -93,7 +132,7 @@ function renderHome() {
     <div class="hero-copy">
       <p class="eyebrow"><span></span> Art, emotion &amp; neuroscience</p>
       <h1>${escapeHtml(firstLine)}<br><em>${escapeHtml(subtitle.join(" "))}.</em></h1>
-      <p class="intro">${escapeHtml(profile.introduction)}</p>
+      <p class="intro">${escapeHtml(content.homepage.hero)}</p>
       <div class="hero-actions">
         <a class="button primary" href="#portfolio">Explore the portfolio <span aria-hidden="true">→</span></a>
         <a class="text-link" href="#my-story">My story <span aria-hidden="true">↓</span></a>
@@ -106,13 +145,16 @@ function renderHome() {
       <a href="${artworkUrl(featured)}" class="round-link" aria-label="View artwork details">${arrow}</a></figcaption>
     </figure>` : ""}
   </div>
+  ${homeFeatures()}
   <section class="story" id="my-story" aria-labelledby="story-title">
     <div class="wrap story-inner">
       <div><p class="eyebrow"><span></span> The artist</p><h2 id="story-title">Meet <em>${escapeHtml(profile.name)}.</em></h2></div>
-      <div><p class="story-copy">${escapeHtml(profile.story)}</p><ul class="tags">${profile.values.map(value => `<li>${escapeHtml(value)}</li>`).join("")}</ul></div>
+      <div><p>${escapeHtml(profile.introduction)}</p><p class="story-copy">${escapeHtml(profile.story)}</p><ul class="tags">${profile.values.map(value => `<li>${escapeHtml(value)}</li>`).join("")}</ul></div>
     </div>
-    <div class="wrap journey"><h3>My learning journey</h3><div class="journey-grid">${profile.journey.map(item => `<a href="${escapeHtml(item.href)}"><h4>${escapeHtml(item.title)} ${arrow}</h4><p>${escapeHtml(item.text)}</p></a>`).join("")}</div></div>
-  </section>`;
+    <div class="wrap journey"><h3>My Growth Journey</h3><div class="journey-grid">${content.growth.map(([title,text,page]) => `<a href="${"#" + escapeHtml(page)}"><h4>${escapeHtml(title)} ${arrow}</h4><p>${escapeHtml(text)}</p></a>`).join("")}</div></div>
+  </section>
+  ${journalHighlights()}
+  ${homeSection("Art with Purpose.", "<p>Collaborative murals, medical club learning, and a community fundraising exhibition.</p>", "community", "Community & Impact")}`;
   prepareArtworkImages(featured);
 }
 
@@ -194,6 +236,7 @@ function renderArtwork(artwork) {
         <a class="text-link" href="${escapeHtml(artwork.instagramPostUrl || profile.instagram)}">${artwork.instagramPostUrl ? "View Instagram post" : "Emma on Instagram"} ${arrow}</a>
       </aside>
     </div>
+    ${content.exhibitionsAndAwards.filter(r => r.artworkId === artwork.id).map(r => `<p><a href="#exhibitions/${encodeURIComponent(r.id)}">${escapeHtml(r.title)}</a></p>`).join("")}
     <div class="artwork-writing">
       ${artwork.statement?.length ? `<section><h2>Artist statement</h2><blockquote>${artwork.statement.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join("")}<cite>— ${escapeHtml(artwork.artist)}</cite></blockquote></section>` : ""}
       ${artwork.symbolism?.length ? `<section><h2>Color &amp; symbolism</h2><dl class="symbolism">${artwork.symbolism.map(item => `<div><dt><span aria-hidden="true" style="--swatch:${/^#[a-f0-9]{6}$/i.test(item.tone) ? item.tone : "#b08075"}"></span>${escapeHtml(item.element)}</dt><dd>${escapeHtml(item.meaning)}</dd></div>`).join("")}</dl></section>` : ""}
@@ -212,9 +255,9 @@ const archiveSettings = {
     ["Final artwork", "finalArtwork"], ["Artistic reflection", "reflection"]
   ] },
   research: { collection: "researchProjects", fields: [
-    ["Research questions", "questions"], ["Methods", "methods"],
-    ["Scientific evidence and findings", "findings"], ["Data visualization", "dataVisualization"],
-    ["Artistic interpretation", "interpretation"], ["Posters and publications", "publications"]
+    ["Research Question", "questions"], ["Hypothesis", "hypothesis"], ["Dataset", "dataset"], ["Methodology", "methods"],
+    ["Key Findings", "findings"], ["Research Limitations", "limitations"],
+    ["Artistic interpretation", "interpretation"], ["Manuscript Status", "publications"]
   ] },
   journal: { collection: "hospitalJournal", fields: [
     ["Experience", "experience"], ["Observation", "observation"], ["Questions", "questions"],
@@ -226,7 +269,8 @@ const archiveSettings = {
 
 function recordCard(record, settings) {
   const date = dateLabel(record.date);
-  const status = ["Completed", "Ongoing", "Planned"].includes(record.status) ? record.status : "";
+  const linkedArt = record.artworkId && content.artworks.find(a => a.id === record.artworkId);
+  const status = escapeHtml(record.status || "");
   const photos = [...(record.image ? [{ src: record.image, alt: record.alt || record.title }] : []), ...(record.images || [])];
   return `<article class="record">
     <div class="record-header"><div>
@@ -235,26 +279,42 @@ function recordCard(record, settings) {
     </div>${status ? `<span class="status">${status}</span>` : ""}</div>
     ${record.category ? `<p class="eyebrow">${escapeHtml(record.category)}</p>` : ""}
     ${record.description ? `<p>${escapeHtml(record.description)}</p>` : ""}
+    ${linkedArt ? `<a href="${artworkUrl(linkedArt)}">View ${escapeHtml(linkedArt.title)}</a>` : ""}
     ${imageGrid(photos)}
     ${record.essay?.length ? `<div class="essay">${record.essay.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join("")}</div>` : ""}
     ${textBlocks(settings.fields.map(([label, field]) => [label, record[field]]))}
+    ${settings.collection === "researchProjects" ? researchCharts(record) : ""}
+    ${record.references?.length ? `<h3>References</h3><ul>${record.references.map(([label,url]) => `<li><a href="${escapeHtml(url)}">${escapeHtml(label)}</a></li>`).join("")}</ul>` : ""}
     ${record.link ? `<a class="text-link" href="${escapeHtml(record.link)}">${escapeHtml(record.linkLabel || "View reference")} ${arrow}</a>` : ""}
   </article>`;
 }
 
-function renderArchive(page) {
+function renderArchive(page, entry) {
   const info = content.sections[page];
   const settings = archiveSettings[page];
   const records = [...content[settings.collection]].sort((first, second) =>
     String(second.date || "").localeCompare(String(first.date || ""))
   );
+  const journal = page === "journal" && entry ? records.filter(r => encodeURIComponent(r.date) === entry) : records;
   main.innerHTML = `<section class="wrap page">
-    ${sectionIntro(info.title, info.description)}
+    ${sectionIntro(page === "journal" ? "Beyond the White Hallways." : page === "community" ? "Art with Purpose." : info.title, page === "journal" ? "Personal observations and reflections from hospital volunteering. Junior Volunteer · St. Peter’s Hospital" : info.description, page === "journal" || page === "community" ? info.title : "")}
+    ${page === "journal" && entry ? '<a href="#journal">All journal entries</a>' : ""}
+    ${page === "exhibitions" ? `<div class="filter-list" aria-label="Filter recognition" role="group">${["All","Awards","Exhibitions","Research Presentations","Competitions"].map(c => `<button type="button" data-filter="${c}" aria-pressed="${c === "All"}">${c}</button>`).join("")}</div>` : ""}
     <div class="archive-layout ${info.topics ? "has-topics" : ""}">
       ${info.topics ? `<aside class="archive-topics"><h2>Topics</h2><ul>${info.topics.map(topic => `<li>${escapeHtml(topic)}</li>`).join("")}</ul></aside>` : ""}
-      <div class="archive-records">${records.length ? records.map(record => recordCard(record, settings)).join("") : `<p class="empty">${escapeHtml(info.empty)}</p>`}</div>
+      <div class="archive-records">${journal.length ? journal.map(record => recordCard(record, settings)).join("") : `<p class="empty">${escapeHtml(info.empty)}</p>`}</div>
     </div>
+    ${page === "research" ? `<section class="editorial"><h2>Science Fair Presentation</h2>${content.exhibitionsAndAwards.filter(r => r.category === "Research Presentations").map(r => recordCard(r,{fields:[]})).join("")}</section><section class="editorial"><h2>Summer Programs</h2>${content.summerPrograms.map(r => recordCard(r,{fields:[["Student Reflection","reflection"]]})).join("")}</section>` : ""}
   </section>`;
+  if (page === "exhibitions") {
+    const buttons = main.querySelectorAll("[data-filter]");
+    for (const button of buttons) button.addEventListener("click", () => {
+      const category = button.dataset.filter;
+      for (const b of buttons) b.setAttribute("aria-pressed", b === button);
+      main.querySelector(".archive-records").innerHTML = records.filter(r => category === "All" || r.category === category).map(r => recordCard(r,settings)).join("");
+    });
+    if (entry) main.querySelector(".archive-records").innerHTML = records.filter(r => r.id === entry).map(r => recordCard(r,settings)).join("");
+  }
 }
 
 function setMenu(open) {
@@ -310,7 +370,7 @@ function renderRoute(moveFocus = false) {
       main.innerHTML = `<section class="wrap page">${sectionIntro(title)}<a class="text-link" href="#portfolio">Back to portfolio</a></section>`;
     }
   } else if (Object.hasOwn(archiveSettings, page)) {
-    renderArchive(page);
+    renderArchive(page, rawId);
     title = content.sections[page].title;
   } else {
     title = "Page unavailable";

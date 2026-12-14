@@ -33,7 +33,6 @@ const content = {
     research: {
       title: "Neuroscience & Art",
       description: "Questions about the mind, and what visual art can express about the experience of it.",
-      topics: ["Mental Fatigue Research", "Brain Activation and fMRI Analysis", "Research Questions and Findings", "Scientific Data Visualization", "Colors of the Fatigued Mind", "Artistic Interpretations of Neuroscience", "Research Posters and Publications"],
       empty: "Research entries will appear here when they are ready to share."
     },
     journal: {
@@ -44,13 +43,11 @@ const content = {
     community: {
       title: "Community & Impact",
       description: "A space to document community engagement through art and service.",
-      topics: ["Art Donation Projects", "Community Service", "Mental Health Awareness", "School Club Activities", "Community Art Projects", "Fundraising Exhibitions", "Future Initiatives"],
       empty: "Project updates will appear here when they are ready to share."
     },
     exhibitions: {
       title: "Exhibitions & Awards",
       description: "An archive for exhibitions, gallery participation, awards, and artistic recognition.",
-      topics: ["Art Exhibitions", "Scholastic Art & Writing Awards", "ArtEffect", "Gallery Participation", "Artistic Recognition"],
       empty: "Verified exhibition and award records will appear here."
     }
   },
@@ -118,7 +115,138 @@ const content = {
     }
   ],
   artisticProcesses: [],
-  researchProjects: [],
+  homepage: {
+    "hero": "Exploring the unseen dimensions of human experience through art, neuroscience, and personal observation.",
+    "mission": "Not every human experience can be explained through words. Through art, scientific inquiry, and personal observation, I want to explore the emotions and experiences that often go unseen.",
+    "selected": [
+      "love-and-devotion",
+      "anxiety-collage",
+      "human-features-collage"
+    ],
+    "research": "mental-fatigue",
+    "award": "karene-faul"
+  },
+  growth: [
+    [
+      "Discovering Art",
+      "Explore Emma’s paintings and collages.",
+      "portfolio"
+    ],
+    [
+      "Looking Beyond Appearance",
+      "Anxiety uses an eye and an imagined room to suggest a feeling.",
+      "artwork/anxiety-collage"
+    ],
+    [
+      "Exploring the Human Mind",
+      "Nine cortical regions frame a study of mental fatigue.",
+      "research"
+    ],
+    [
+      "Learning Through Service",
+      "Read reflections on learning everyday tasks at St. Peter’s Hospital.",
+      "journal"
+    ],
+    [
+      "Connecting Art and Science",
+      "Explore the visual patterns in Emma’s secondary analysis.",
+      "research"
+    ],
+    [
+      "Art with Purpose",
+      "Emma submitted two artworks to a community fundraising exhibition.",
+      "community"
+    ]
+  ],
+  summerPrograms: [
+    {
+      "title": "NextGen Neuroscience Summer Program",
+      "period": "Summer 2026 · Online program",
+      "category": "Albany Medical College",
+      "description": "The program introduces neuroscience research and research development through contact with researchers and medical professionals. Topics include scientific communication, writing, and presentation methods.",
+      "reflection": "",
+      "link": "https://www.amc.edu/education/basic-science-ms-phd/neuroscience-experimental-therapeutics/about-dnet/next-gen-neuroscience/"
+    }
+  ],
+  researchFigures: [
+    {
+      "projectId": "mental-fatigue",
+      "source": "Emma Cheon, Figure 3, p. 9 (2026).",
+      "rows": [
+        [
+          "Juxtapositional lobule cortex",
+          -0.38,
+          -0.68
+        ],
+        [
+          "Paracingulate gyrus",
+          0.07,
+          0.38
+        ],
+        [
+          "Cingulate gyrus, posterior division",
+          0.45,
+          0.92
+        ],
+        [
+          "Supracalcarine cortex",
+          0.43,
+          -1.12
+        ],
+        [
+          "Intracalcarine cortex",
+          0.43,
+          -1.07
+        ],
+        [
+          "Cuneal cortex",
+          0.33,
+          -0.44
+        ],
+        [
+          "Temporal occipital fusiform gyrus",
+          -0.45,
+          -1.52
+        ],
+        [
+          "Parietal opercular cortex",
+          0.33,
+          0.13
+        ],
+        [
+          "Occipital fusiform gyrus",
+          -0.47,
+          -1.18
+        ]
+      ]
+    }
+  ],
+  researchProjects: [
+    {
+      "id": "mental-fatigue",
+      "title": "The Effects of Mental Fatigue on the Human Behavior and the Neurological Activation",
+      "period": "Emma Cheon · 2026",
+      "category": "Secondary fMRI Data Analysis",
+      "description": "This study explores how mental fatigue is associated with changes in brain activation during a working-memory task. Using publicly available fMRI statistical maps, Python, and the Harvard–Oxford cortical atlas, the study examines activation patterns across selected cortical regions related to visual processing, motor planning, cognition, and the Default Mode Network.",
+      "questions": "How does the mental fatigue condition, compared to the control condition, change brain activation related to information processing during a working-memory task?",
+      "hypothesis": "Emma predicted lower activation in regions involved in cognitive control and stimulus processing, and higher activation in default mode network hubs during fatigue.",
+      "dataset": "In the original study, 25 participants completed a 90-minute adapted Stroop task and a control reading session on separate days. The original researchers collected the scans during a working-memory task.",
+      "methods": "Emma analyzed public group-level maps in Python using Google Colaboratory. She used the Harvard–Oxford cortical atlas to summarize a fatigue correlation map and a task contrast map in nine selected regions.",
+      "findings": "Among the nine regions, the posterior cingulate had the highest mean t-value (0.92). The temporal occipital fusiform gyrus had the lowest (−1.52). The supracalcarine and intracalcarine cortices each had a positive mean r-value (0.43) and a negative mean t-value.",
+      "limitations": "The two measures summarize different maps. Region selection was exploratory. Subject-level data and region-level inferential tests were unavailable, so these averages describe patterns and cannot establish regional significance or individual behavioral changes.",
+      "publications": "Manuscript prepared.",
+      "references": [
+        [
+          "NeuroVault collection 10479",
+          "https://identifiers.org/neurovault.collection:10479"
+        ],
+        [
+          "Original study in NeuroImage",
+          "https://doi.org/10.1016/j.neuroimage.2021.118532"
+        ]
+      ]
+    }
+  ],
   hospitalJournal: [
     {
       "title": "Finding My Footing",
@@ -153,6 +281,90 @@ const content = {
       ]
     }
   ],
-  communityProjects: [],
-  exhibitionsAndAwards: []
+  communityProjects: [
+    {
+      "title": "National Art Honor Society",
+      "status": "Member",
+      "description": "Collaborative art activities include working on murals with fellow students."
+    },
+    {
+      "title": "Medical Club",
+      "period": "Since November 2024",
+      "status": "Member",
+      "description": "Activities include student mental health and suicide prevention education, medical terminology, anatomy activities, and learning from healthcare professionals."
+    },
+    {
+      "title": "The 3x3 at Arlene’s",
+      "status": "Submitted",
+      "category": "Exhibitions",
+      "description": "Emma submitted two original works exploring nature and anxiety to this community fundraising exhibition.",
+      "link": "https://www.atelieratarlenes.com/3x3-at-arlene-s"
+    }
+  ],
+  exhibitionsAndAwards: [
+    {
+      "id": "karene-faul",
+      "artworkId": "beauty-of-nature",
+      "title": "The Karene Faul Memorial Award",
+      "date": "2026-03-21",
+      "status": "Award Recipient",
+      "category": "Awards",
+      "description": "Beauty of Nature received this regional award at Albany Center Gallery’s 27th Annual High School Regional Juried Exhibition, March 21 – April 24, 2026.",
+      "award": "Of 515 original submissions, 127 were initially selected. The exhibition brought together 126 works by 109 students from 27 high schools.",
+      "link": "https://albanycentergallery.org/27HSR",
+      "linkLabel": "Albany Center Gallery exhibition record"
+    },
+    {
+      "title": "Hartwick College Regional High School Art Exhibition",
+      "period": "2026",
+      "status": "Exhibited",
+      "category": "Exhibitions",
+      "description": "Emma’s work was exhibited at Hartwick College’s regional high school exhibition.",
+      "link": "https://www.hartwick.edu/about-us/stories/hartwick-college-showcases-regional-high-school-art-in-annual-exhibition/"
+    },
+    {
+      "title": "Scholastic Art & Writing Awards",
+      "period": "2025",
+      "status": "Award Recipient",
+      "category": "Awards",
+      "description": "Regional recognition in art."
+    },
+    {
+      "title": "Scholastic Art & Writing Awards",
+      "period": "December 2026",
+      "status": "Submitted",
+      "category": "Competitions",
+      "description": "Drawing and Short Story entries submitted."
+    },
+    {
+      "title": "The 3x3 at Arlene’s",
+      "status": "Submitted",
+      "category": "Exhibitions",
+      "description": "Emma submitted two original works exploring nature and anxiety to this community fundraising exhibition.",
+      "link": "https://www.atelieratarlenes.com/3x3-at-arlene-s"
+    },
+    {
+      "title": "ARTEFFECT",
+      "status": "Submitted",
+      "category": "Competitions",
+      "description": "Emma submitted a drawing about an unsung hero through her art class.",
+      "link": "https://www.arteffectlmc.org/"
+    },
+    {
+      "title": "Bow Seat Ocean Awareness Contest",
+      "status": "Submitted",
+      "category": "Competitions",
+      "description": "An entry in the writing category.",
+      "link": "https://bowseat.org/programs/ocean-awareness-contest/contest-overview/"
+    },
+    {
+      "title": "Greater Capital Region Science and Engineering Fair",
+      "date": "2026-03-28",
+      "status": "Presented",
+      "category": "Research Presentations",
+      "description": "Emma presented Mental Fatigue and Brain Activation at GCRSEF.",
+      "link": "https://www.gcrsef.org/",
+      "images": []
+    }
+  ]
 };
