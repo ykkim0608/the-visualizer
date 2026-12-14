@@ -322,3 +322,13 @@ blockquote cite { color: var(--muted); }
 @media (max-width: 760px) {
   .vision, .campaigns { grid-template-columns: 1fr; gap: 1.5rem; }
 }
+
+.recognition .triptych { margin-top: 1.8rem; }
+.recognition h3 a, .artwork-note a { text-decoration: none; }
+.recognition h3 a:hover, .artwork-note a:hover { color: var(--accent); }
+.artwork-note { padding-block: 1rem; }
+.artwork-note p { margin-block: .75rem; color: var(--muted); }
+@media (max-width: 700px) {
+  .record-header { flex-direction: column; }
+  .record-header h2 { font-size: 2rem; }
+}

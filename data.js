@@ -43,8 +43,8 @@ const content = {
     },
     community: { title: "Art for Healing" },
     exhibitions: {
-      title: "Exhibitions & Milestones",
-      description: "Where the project meets a wider audience, from a science fair to a community exhibition."
+      title: "Exhibitions & Awards",
+      description: "Selected works, exhibitions, and research presentations from The Visualizer."
     }
   },
   artworks: [
@@ -108,10 +108,17 @@ const content = {
       statement: [
         "As for the second one, I had a theme in mind. I tried to portray the sensation of anxiety. By using pictures and patterned paper, I created a room with an eye at the middle. Though, considering how this was possibly my first attempt at creating abstract art, I'm not fond of how the colors are everywhere."
       ]
+    },
+    {
+      id: "beauty-of-nature",
+      title: "Beauty of Nature",
+      artist: "Emma Cheon",
+      summary: "Exhibited at Albany Center Gallery in 2026 and recipient of The Karene Faul Memorial Award."
     }
   ],
   artisticProcesses: [],
   homepage: {
+    recognition: ["karene-faul", "hartwick", "scholastic-2025"],
     "hero": "Exploring the unseen dimensions of human experience through art, neuroscience, and personal observation.",
     "mission": "Making invisible human experiences visible through art, neuroscience, and compassion.",
     "selected": [
@@ -280,20 +287,82 @@ const content = {
   },
   exhibitionsAndAwards: [
     {
-        "title": "The 3x3 at Arlene’s",
-        "status": "Submitted",
-        "category": "Exhibitions",
-        "description": "Emma submitted two original works exploring nature and anxiety to this community fundraising exhibition.",
-        "link": "https://www.atelieratarlenes.com/3x3-at-arlene-s"
+      "organization": "Albany Center Gallery",
+      "period": "2026",
+      "artworkId": "beauty-of-nature",
+      "level": "Regional",
+      "link": "https://albanycentergallery.org/27HSR",
+      "linkLabel": "Albany Center Gallery exhibition record",
+      "id": "karene-faul",
+      "title": "The Karene Faul Memorial Award",
+      "status": "Award Recipient",
+      "description": "Emma Cheon received this award for Beauty of Nature at the 27th Annual High School Regional Juried Exhibition.",
+      "relatedId": "albany-27"
     },
     {
-        "title": "Greater Capital Region Science and Engineering Fair",
-        "date": "2026-03-28",
-        "status": "Presented",
-        "category": "Research Presentations",
-        "description": "Emma presented Mental Fatigue and Brain Activation at GCRSEF.",
-        "link": "https://www.gcrsef.org/",
-        "images": []
+      "organization": "Albany Center Gallery",
+      "period": "2026",
+      "artworkId": "beauty-of-nature",
+      "level": "Regional",
+      "link": "https://albanycentergallery.org/27HSR",
+      "linkLabel": "Albany Center Gallery exhibition record",
+      "id": "albany-27",
+      "title": "27th Annual High School Regional Juried Exhibition",
+      "status": "Exhibited",
+      "description": "From March 21 to April 24, 2026, Beauty of Nature was among 126 works exhibited by 109 students from 27 high schools.",
+      "connection": "The exhibition brought Emma’s observations of the natural world to a regional audience.",
+      "relatedId": "karene-faul"
+    },
+    {
+      "id": "hartwick",
+      "title": "Hartwick College Regional High School Art Exhibition",
+      "organization": "Hartwick College",
+      "period": "2026",
+      "level": "Regional",
+      "status": "Exhibited",
+      "description": "Emma’s work was exhibited alongside work by other high school artists in the region.",
+      "link": "https://www.hartwick.edu/about-us/stories/hartwick-college-showcases-regional-high-school-art-in-annual-exhibition/"
+    },
+    {
+      "id": "scholastic-2025",
+      "title": "Scholastic Art & Writing Awards",
+      "period": "2025",
+      "level": "Regional",
+      "status": "Award Recipient",
+      "description": "Emma received regional recognition for her visual art."
+    },
+    {
+      "title": "The 3x3 at Arlene’s",
+      "status": "Submitted",
+      "category": "Exhibitions",
+      "description": "Emma submitted two original works exploring nature and anxiety to this community fundraising exhibition.",
+      "link": "https://www.atelieratarlenes.com/3x3-at-arlene-s",
+      "id": "arlene"
+    },
+    {
+      "title": "Greater Capital Region Science and Engineering Fair",
+      "date": "2026-03-28",
+      "status": "Presented",
+      "category": "Research Presentations",
+      "description": "Emma presented Mental Fatigue and Brain Activation at GCRSEF.",
+      "link": "https://www.gcrsef.org/",
+      "images": [],
+      "id": "gcrsef",
+      "connection": "The project used public fMRI maps to explore mental fatigue during a working-memory task."
+    },
+    {
+      "id": "scholastic-drawing",
+      "title": "Scholastic Art & Writing Awards",
+      "period": "December 2026",
+      "status": "Submitted",
+      "description": "Emma submitted an entry in the Drawing category."
+    },
+    {
+      "id": "arteffect",
+      "title": "ARTEFFECT",
+      "status": "Submitted",
+      "description": "Emma submitted a drawing about an unsung hero, using visual storytelling to bring attention to an overlooked contribution.",
+      "link": "https://www.arteffectlmc.org/"
     }
-]
+  ]
 };

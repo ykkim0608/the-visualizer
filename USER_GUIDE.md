@@ -4,7 +4,7 @@
 
 1. Save an approved original image in artworks/ with a short, lowercase filename. Preserve its proportions and color. Copy an existing object in the artworks array in data.js.
 2. Give it a unique id, title, artist, category, summary, image path, and descriptive alt text. Use statement for Emma’s exact paragraphs. Update the statement array when revising the writing. Leave uncertain dates or details empty.
-3. For Beauty of Nature, add the original image and Emma’s approved description when available. Set its id to beauty-of-nature to connect the award record.
+3. For Beauty of Nature, add the original image and Emma’s approved description when available. Edit the existing beauty-of-nature entry to preserve its links.
 4. Set artistProfile.featuredArtworkId for the hero and homepage.selected for the selected works. Edit homepage.hero, homepage.mission, artistProfile.story, and growth for the introduction and journey. Each growth entry holds a heading, description, and destination.
 
 ## Research and figures
@@ -17,7 +17,7 @@ Edit summerPrograms for program details and add approved student writing to refl
 
 ## Project milestones and Art for Healing
 
-Include only verified project-related records in exhibitionsAndAwards. The first two appear on the homepage. Use title, category, status, description, and optional date, link, and artworkId. Research Presentations also appear on the research page.
+Give each exhibitionsAndAwards entry a unique id, title, and verified status (Award Recipient, Selected, Exhibited, Presented, or Submitted). Add period or date, organization, level, description, connection, and link as available. Use artworkId for the portfolio and relatedId for a companion record. Optional artworkImage and certificateImage each take an object with src, alt, and optional caption. exhibitionPhotos takes an array of these objects. Use only approved images. List two or three IDs in homepage.recognition. Research Presentations also appear on the research page.
 
 Review artistProfile.story with Emma before publishing. Each string is a paragraph. Edit healing.campaigns for proposals and healing.goals for targets. In healing.results use null for unknown totals, 0 for a confirmed zero, and a formatted dollar amount for money raised.
 

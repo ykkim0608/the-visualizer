@@ -102,8 +102,37 @@ function homeFeatures() {
     homeSection("Selected Artworks", `<div class="triptych">${works.map(a => `<a class="selected-art" href="${artworkUrl(a)}">${artworkImage(a)}<h3>${escapeHtml(a.title)}</h3></a>`).join("")}</div>`, "portfolio", "Visit the portfolio") +
     (research ? homeSection("Exploring the Fatigued Mind.", `<p class="eyebrow">${escapeHtml(research.period)} · ${escapeHtml(research.category)}</p><h3>${escapeHtml(research.title)}</h3><p>${escapeHtml(research.description)}</p><p>25 original participants · 90-minute fatigue task · 9 cortical regions</p>`, "research", "Explore the research") : "") +
     journalHighlights() +
-    homeSection("Selected Project Milestones", content.exhibitionsAndAwards.slice(0,2).map(r =>
-      `<p><strong>${escapeHtml(r.title)}</strong> · ${escapeHtml(r.status)}</p>`).join(""), "exhibitions", "Exhibitions & Milestones");
+    recognitionHighlights();
+}
+
+function recognitionLink(record) {
+  return `<a href="#exhibitions/${encodeURIComponent(record.id)}">${escapeHtml(record.title)} ${arrow}</a>`;
+}
+
+function recognitionHighlights() {
+  const selected = content.homepage.recognition.map(id =>
+    content.exhibitionsAndAwards.find(record => record.id === id)
+  ).filter(Boolean).slice(0, 3);
+  return `<section class="wrap editorial recognition">
+    <p class="eyebrow">EXHIBITIONS &amp; RECOGNITION</p>
+    <h2>Sharing the Vision.</h2>
+    <p>Selected exhibitions and recognitions that reflect my journey in art and visual expression.</p>
+    <div class="triptych">${selected.map(record => `<article>
+      <p class="eyebrow">${escapeHtml(record.period)} · ${escapeHtml(record.status)}</p>
+      <h3>${recognitionLink(record)}</h3>
+      <p>${escapeHtml(record.description)}</p>
+    </article>`).join("")}</div>
+    <a class="text-link" href="#exhibitions">View Exhibitions &amp; Awards ${arrow}</a>
+  </section>`;
+}
+
+function artworkRecognition(artwork) {
+  const matches = content.exhibitionsAndAwards.filter(record => record.artworkId === artwork.id);
+  if (!matches.length) return "";
+  return `<section class="editorial"><h2>Exhibitions &amp; Awards</h2>
+    ${matches.map(record => `<p class="eyebrow">${escapeHtml(record.period || record.date)} · ${escapeHtml(record.status)}</p>
+      <h3>${recognitionLink(record)}</h3><p>${escapeHtml(record.organization)}</p>`).join("")}
+  </section>`;
 }
 
 function projectStory() {
@@ -193,6 +222,7 @@ function sectionIntro(title, description, eyebrow = "") {
 }
 
 function artworkCard(artwork) {
+  if (!artwork.image) return `<article class="artwork-note"><h2><a href="${artworkUrl(artwork)}">${escapeHtml(artwork.title)} ${arrow}</a></h2><p>${escapeHtml(artwork.summary)}</p></article>`;
   return `<article class="art-card">
     <a class="featured-link" href="${artworkUrl(artwork)}" aria-label="View ${escapeHtml(artwork.title)}">${artworkImage(artwork)}</a>
     <div class="card-copy"><p class="eyebrow">${escapeHtml(artwork.category)}</p>
@@ -255,14 +285,14 @@ function renderArtwork(artwork) {
     <a class="text-link back-link" href="#portfolio"><span aria-hidden="true">←</span> Back to portfolio</a>
     ${sectionIntro(artwork.title, artwork.summary, "Artwork")}
     <div class="artwork-layout">
-      ${artworkImage(artwork, { zoom: true })}
+      ${artwork.image ? artworkImage(artwork, { zoom: true }) : artworkRecognition(artwork)}
       <aside class="artwork-meta" aria-label="Artwork metadata">
         <h2>Artwork details</h2><dl>${metadata.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>
         ${artwork.themes?.length ? `<h3>Themes</h3><ul class="tags">${artwork.themes.map(theme => `<li>${escapeHtml(theme)}</li>`).join("")}</ul>` : ""}
         <a class="text-link" href="${escapeHtml(artwork.instagramPostUrl || profile.instagram)}">${artwork.instagramPostUrl ? "View Instagram post" : "Emma on Instagram"} ${arrow}</a>
       </aside>
     </div>
-    ${content.exhibitionsAndAwards.filter(r => r.artworkId === artwork.id).map(r => `<p><a href="#exhibitions/${encodeURIComponent(r.id)}">${escapeHtml(r.title)}</a></p>`).join("")}
+    ${artwork.image ? artworkRecognition(artwork) : ""}
     <div class="artwork-writing">
       ${artwork.statement?.length ? `<section><h2>Artist statement</h2><blockquote>${artwork.statement.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join("")}<cite>— ${escapeHtml(artwork.artist)}</cite></blockquote></section>` : ""}
       ${artwork.symbolism?.length ? `<section><h2>Color &amp; symbolism</h2><dl class="symbolism">${artwork.symbolism.map(item => `<div><dt><span aria-hidden="true" style="--swatch:${/^#[a-f0-9]{6}$/i.test(item.tone) ? item.tone : "#b08075"}"></span>${escapeHtml(item.element)}</dt><dd>${escapeHtml(item.meaning)}</dd></div>`).join("")}</dl></section>` : ""}
@@ -289,22 +319,25 @@ const archiveSettings = {
     ["Experience", "experience"], ["Observation", "observation"], ["Questions", "questions"],
     ["Further exploration", "furtherExploration"], ["Personal reflection", "reflection"], ["Connection to art", "connectionToArt"]
   ] },
-  exhibitions: { collection: "exhibitionsAndAwards", fields: [["Award information", "award"]] }
+  exhibitions: { collection: "exhibitionsAndAwards", fields: [["Connection to The Visualizer", "connection"]] }
 };
 
 function recordCard(record, settings) {
   const date = dateLabel(record.date);
   const linkedArt = record.artworkId && content.artworks.find(a => a.id === record.artworkId);
   const status = escapeHtml(record.status || "");
-  const photos = [...(record.image ? [{ src: record.image, alt: record.alt || record.title }] : []), ...(record.images || [])];
+  const relatedRecord = record.relatedId && content.exhibitionsAndAwards.find(r => r.id === record.relatedId);
+  const photos = [...(record.image ? [{ src: record.image, alt: record.alt || record.title }] : []), ...(record.images || []), record.artworkImage, record.certificateImage, ...(record.exhibitionPhotos || [])].filter(Boolean);
   return `<article class="record">
     <div class="record-header"><div>
       ${date ? `<time datetime="${escapeHtml(record.date)}" class="eyebrow">${date}</time>` : record.period ? `<p class="eyebrow">${escapeHtml(record.period)}</p>` : ""}
       <h2>${escapeHtml(record.title)}</h2>
     </div>${status ? `<span class="status">${status}</span>` : ""}</div>
     ${record.category ? `<p class="eyebrow">${escapeHtml(record.category)}</p>` : ""}
+    ${record.organization || record.level ? `<p class="eyebrow">${[record.organization, record.level].filter(Boolean).map(escapeHtml).join(" · ")}</p>` : ""}
     ${record.description ? `<p>${escapeHtml(record.description)}</p>` : ""}
     ${linkedArt ? `<a href="${artworkUrl(linkedArt)}">View ${escapeHtml(linkedArt.title)}</a>` : ""}
+    ${relatedRecord ? `<p>${recognitionLink(relatedRecord)}</p>` : ""}
     ${imageGrid(photos)}
     ${record.essay?.length ? `<div class="essay">${record.essay.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join("")}</div>` : ""}
     ${textBlocks(settings.fields.map(([label, field]) => [label, record[field]]))}
@@ -320,14 +353,16 @@ function renderArchive(page, entry) {
   const records = [...content[settings.collection]].sort((first, second) =>
     String(second.date || "").localeCompare(String(first.date || ""))
   );
-  const journal = page === "journal" && entry ? records.filter(r => encodeURIComponent(r.date) === entry) : records;
+  const filtered = entry ? records.filter(record => encodeURIComponent(page === "journal" ? record.date : record.id) === entry) : records;
+  const visibleRecords = page === "journal" || (page === "exhibitions" && filtered.length) ? filtered : records;
   main.innerHTML = `<section class="wrap page">
     ${page === "journal" ? sectionIntro("Beyond the White Hallways.", "Personal observations and reflections from hospital volunteering. Junior Volunteer · St. Peter’s Hospital", info.title) : sectionIntro(info.title, info.description)}
     ${page === "journal" ? '<p><a class="text-link" href="#community">Explore See the Unseen: Art for Healing →</a></p>' : ""}
     ${page === "journal" && entry ? '<a href="#journal">All journal entries</a>' : ""}
+    ${page === "exhibitions" && entry ? '<a class="text-link back-link" href="#exhibitions">← All Exhibitions &amp; Awards</a>' : ""}
     <div class="archive-layout ${info.topics ? "has-topics" : ""}">
       ${info.topics ? `<aside class="archive-topics"><h2>Topics</h2><ul>${info.topics.map(topic => `<li>${escapeHtml(topic)}</li>`).join("")}</ul></aside>` : ""}
-      <div class="archive-records">${journal.length ? journal.map(record => recordCard(record, settings)).join("") : `<p class="empty">${escapeHtml(info.empty)}</p>`}</div>
+      <div class="archive-records">${visibleRecords.length ? visibleRecords.map(record => recordCard(record, settings)).join("") : `<p class="empty">${escapeHtml(info.empty)}</p>`}</div>
     </div>
     ${page === "research" ? `<section class="editorial"><h2>Science Fair Presentation</h2>${content.exhibitionsAndAwards.filter(r => r.category === "Research Presentations").map(r => recordCard(r,{fields:[]})).join("")}</section><section class="editorial"><h2>Summer Programs</h2>${content.summerPrograms.map(r => recordCard(r,{fields:[["Student Reflection","reflection"]]})).join("")}</section>` : ""}
   </section>`;
