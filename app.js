@@ -282,10 +282,10 @@ const localPreview = location.protocol === "file:" || ["localhost", "127.0.0.1",
 
 function activityPhotos(images, label, layout = "carousel") {
   if (images?.length) return imageGrid(images, layout);
-  if (!localPreview || !label) return "";
+  if (!label) return "";
   return `<div class="photo-slot ${layout === "banner" ? "wide-slot" : ""}">
     <div class="local-gallery"></div>
-    <label><span class="eyebrow">Local preview only</span>
+    <label><span class="eyebrow">Activity photos</span>
       <strong>${escapeHtml(label)}</strong>
       <span class="choose-photo">Choose photos</span>
       <input type="file" accept="image/jpeg,image/png,image/webp" multiple>

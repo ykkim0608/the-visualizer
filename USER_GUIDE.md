@@ -52,6 +52,6 @@ Edit book.title, subtitle, author, description and format. Confirm provisional t
 
 Add art to book.illustrations using book/illustrations/. Document writing, selection, editing, illustration, cover design, proofs and production in book.updates with title, date, description and images from book/photos/. Each book.stages entry can also include status, date, description and images. Leave unverified fields empty. Enter verified distribution details in book.publication. Only after release set status to Published, enter Publication date and add approved HTTPS links under purchase.
 
-## Preview activity photos locally
+## Preview activity photos
 
-Choose photos in an empty activity area to try one image or a set on your device. Changing pages or reloading clears the preview. For a permanent update, add approved photos to the appropriate folder and reference them in data.js. Use healing.banner for the fundraiser and each campaign’s images for its own carousel. Other activity pages use sections followed by the page key and banner. Empty slots and file controls disappear on GitHub Pages.
+Empty activity areas show Choose photos on GitHub Pages and locally. Anyone can preview photos on their own device. Changing pages or reloading clears the preview. For a permanent update, add approved photos to the appropriate folder and reference them in data.js. Use healing.banner for the fundraiser and each campaign’s images for its own carousel. Other activity pages use sections followed by the page key and banner. Published photos replace the picker.
