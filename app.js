@@ -167,11 +167,11 @@ function renderHealing() {
   const updates = [...project.updates].sort((a,b) => b.date.localeCompare(a.date));
   main.innerHTML = `<article class="wrap page healing">
     ${sectionIntro(project.title, project.subtitle, project.status)}
-    ${imageGrid(project.banner, "banner")}
+    ${activityPhotos(project.banner, "Fundraising event", "banner")}
     <div class="narrative">${project.introduction.map(p => `<p>${escapeHtml(p)}</p>`).join("")}</div>
     <div class="campaigns">${project.campaigns.map(c => `<section><p class="eyebrow">${escapeHtml(c.status)}</p>
       <h2>${escapeHtml(c.title)}</h2>${c.slogan ? `<p><em>${escapeHtml(c.slogan)}</em></p>` : ""}
-      <p>${escapeHtml(c.description)}</p>${imageGrid(c.images, c.layout)}</section>`).join("")}</div>
+      <p>${escapeHtml(c.description)}</p>${activityPhotos(c.images, c.photoLabel, c.layout)}</section>`).join("")}</div>
     <section class="editorial"><h2>Campaign Goals</h2><ul class="tags">${project.goals.map(g => `<li>${escapeHtml(g)}</li>`).join("")}</ul></section>
     <section class="editorial"><h2>Verified Impact</h2><dl class="impact">${Object.entries(project.results).map(([label,value]) =>
       `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value ?? "—")}</dd></div>`).join("")}</dl><p>— indicates a result awaiting verification.</p></section>
@@ -278,6 +278,42 @@ function textBlocks(fields) {
   ).join("");
 }
 
+const localPreview = location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+
+function activityPhotos(images, label, layout = "carousel") {
+  if (images?.length) return imageGrid(images, layout);
+  if (!localPreview || !label) return "";
+  return `<div class="photo-slot ${layout === "banner" ? "wide-slot" : ""}">
+    <div class="local-gallery"></div>
+    <label><span class="eyebrow">Local preview only</span>
+      <strong>${escapeHtml(label)}</strong>
+      <span class="choose-photo">Choose photos</span>
+      <input type="file" accept="image/jpeg,image/png,image/webp" multiple>
+    </label>
+    <small>Photos stay on this device and clear when you leave this page.</small>
+  </div>`;
+}
+
+const previewUrls = new Set();
+main.addEventListener("change", event => {
+  const input = event.target;
+  const slot = input.closest(".photo-slot");
+  if (!slot || !input.files?.length) return;
+  const gallery = slot.querySelector(".local-gallery");
+  for (const img of gallery.querySelectorAll("img")) {
+    URL.revokeObjectURL(img.src);
+    previewUrls.delete(img.src);
+  }
+  const photos = Array.from(input.files, (file, index) => {
+    const src = URL.createObjectURL(file);
+    previewUrls.add(src);
+    return { src, alt: slot.querySelector("strong").textContent + " " + (index + 1) };
+  });
+  gallery.innerHTML = imageGrid(photos, "carousel");
+  slot.classList.add("has-preview");
+  slot.querySelector(".choose-photo").textContent = "Replace photos";
+});
+
 function imageGrid(images, layout = "grid") {
   if (!images?.length) return "";
   const carousel = layout === "carousel" && images.length > 1;
@@ -310,8 +346,7 @@ main.addEventListener("click", event => {
 
 function bookFeature(detail = false) {
   const book = content.book;
-  const local = location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-  const cover = imageGrid(book.cover, "carousel") || (local ? `<div class="proof-cover">
+  const cover = imageGrid(book.cover, "carousel") || (localPreview ? `<div class="proof-cover">
     <small>Concept cover · Local preview</small><strong>${escapeHtml(book.title)}</strong>
     <em>${escapeHtml(book.subtitle)}</em><span>${escapeHtml(book.author)}</span></div>` : "");
   const tag = detail ? "h1" : "h3";
@@ -354,7 +389,7 @@ function renderJournal(entry) {
   }
   main.innerHTML = `<article class="wrap page">
     ${sectionIntro(info.title, info.description, "Junior Volunteer · St. Peter’s Hospital")}
-    ${imageGrid(info.banner, "banner")}
+    ${activityPhotos(info.banner, info.photoLabel, "banner")}
     <section class="editorial" id="volunteer"><h2>My Volunteer Journey</h2>
       <p>${escapeHtml(info.journey)}</p><a class="text-link" href="#community">Art for Healing ${arrow}</a></section>
     ${info.photos.length ? `<section class="editorial"><h2>Activity Photo Gallery</h2>${imageGrid(info.photos, "carousel")}</section>` : ""}
@@ -477,7 +512,7 @@ function renderArchive(page, entry) {
   const visibleRecords = page === "exhibitions" && filtered.length ? filtered : records;
   main.innerHTML = `<section class="wrap page">
     ${sectionIntro(info.title, info.description)}
-    ${imageGrid(info.banner, "banner")}
+    ${activityPhotos(info.banner, info.photoLabel, "banner")}
     ${page === "exhibitions" && entry ? '<a class="text-link back-link" href="#exhibitions">← All Exhibitions &amp; Awards</a>' : ""}
     <div class="archive-layout ${info.topics ? "has-topics" : ""}">
       ${info.topics ? `<aside class="archive-topics"><h2>Topics</h2><ul>${info.topics.map(topic => `<li>${escapeHtml(topic)}</li>`).join("")}</ul></aside>` : ""}
@@ -538,6 +573,8 @@ document.addEventListener("click", event => {
 document.querySelector("[data-instagram]").href = profile.instagram;
 
 function renderRoute(moveFocus = false) {
+  for (const url of previewUrls) URL.revokeObjectURL(url);
+  previewUrls.clear();
   const hash = window.location.hash.slice(1);
   const [page, rawId] = (hash || "home").split("/");
   let title;

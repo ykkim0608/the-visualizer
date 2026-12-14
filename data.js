@@ -28,17 +28,22 @@ const content = {
     home: { title: "Home & My Story" },
     portfolio: { title: "Art Portfolio", description: "Original artwork by Emma Cheon." },
     process: {
+      photoLabel: "In the studio",
+      banner: [],
       title: "Behind the Canvas",
       description: "An archive for sketches, studies, and reflections on how an artwork takes shape.",
       topics: ["Initial Sketches", "Composition Studies", "Color Studies", "Work-in-progress Photographs", "Final Artworks", "Artistic Reflections"],
       empty: "Process entries will appear here when they are ready to share."
     },
     research: {
+      photoLabel: "Research presentation",
+      banner: [],
       title: "Neuroscience & Art",
       description: "Questions about the mind, and what visual art can express about the experience of it.",
       empty: "Research entries will appear here when they are ready to share."
     },
     journal: {
+      photoLabel: "Hospital volunteering",
       title: "Hospital Journal",
       banner: [],
       photos: [],
@@ -48,6 +53,8 @@ const content = {
     },
     community: { title: "Art for Healing" },
     exhibitions: {
+      photoLabel: "Exhibition opening",
+      banner: [],
       title: "Exhibitions & Awards",
       description: "Selected works, exhibitions, and research presentations from The Visualizer."
     }
@@ -348,10 +355,10 @@ const content = {
       "Through handmade cards, portrait fundraising, and potential support for hospital art programs, this initiative aims to connect student artists with meaningful opportunities to serve others."
     ],
     campaigns: [
-      { title: "$1 = 2 Cards", status: "Proposed", slogan: "$1 = 2 Cards = 2 Messages of Hope", description: "The plan is to invite students to contribute $1 so student artists can make two handmade cards. Five card designs are complete. Collaboration with the National Art Honor Society is planned, and patient delivery would follow a hospital-approved process." },
-      { title: "Portraits for Patients", status: "Proposed", slogan: "Get your portrait drawn. Help bring art to patients.", description: "Student artists would sketch portraits in 5–10 minutes during school lunch periods or events, with a suggested donation of $2–5." },
-      { title: "Art for Healing Donation", status: "Proposed", description: "The goal is to offer funds or approved supplies to St. Peter’s Hospital Foundation or another hospital-approved program." },
-      { title: "Thriver’s Therapeutic Art Studio", status: "Exploring Collaboration Opportunities", description: "The next step is to ask hospital staff which supplies the studio needs and how students might help organize an approved supply donation." }
+      { title: "$1 = 2 Cards", photoLabel: "Card-making workshop", images: [], layout: "carousel", status: "Proposed", slogan: "$1 = 2 Cards = 2 Messages of Hope", description: "The plan is to invite students to contribute $1 so student artists can make two handmade cards. Five card designs are complete. Collaboration with the National Art Honor Society is planned, and patient delivery would follow a hospital-approved process." },
+      { title: "Portraits for Patients", photoLabel: "Portrait fundraising booth", images: [], layout: "carousel", status: "Proposed", slogan: "Get your portrait drawn. Help bring art to patients.", description: "Student artists would sketch portraits in 5–10 minutes during school lunch periods or events, with a suggested donation of $2–5." },
+      { title: "Art for Healing Donation", photoLabel: "Donation drive", images: [], layout: "carousel", status: "Proposed", description: "The goal is to offer funds or approved supplies to St. Peter’s Hospital Foundation or another hospital-approved program." },
+      { title: "Thriver’s Therapeutic Art Studio", photoLabel: "Art studio activities", images: [], layout: "carousel", status: "Exploring Collaboration Opportunities", description: "The next step is to ask hospital staff which supplies the studio needs and how students might help organize an approved supply donation." }
     ],
     goals: ["300–500 handmade cards", "$300–500 from portraits"],
     results: {
