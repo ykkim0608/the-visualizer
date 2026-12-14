@@ -15,11 +15,13 @@ For paired regional measurements, add a researchFigures object with the matching
 
 Edit summerPrograms for program details and add approved student writing to reflection. Approved fair poster or presentation images belong in the fair record’s images array as objects with src, alt, and optional caption. Keep the full manuscript outside this repository until release and journal requirements are approved.
 
-## Awards, exhibitions, and service
+## Project milestones and Art for Healing
 
-Add a verified object to exhibitionsAndAwards. Include title, date or period, category, status, description, official link, and optional artworkId. Use Awards, Exhibitions, Research Presentations, or Competitions for the category. Use the documented status, such as Award Recipient, Exhibited, Presented, Participant, or Submitted. Set homepage.award to the featured record’s id. Add approved photographs in images.
+Include only verified project-related records in exhibitionsAndAwards. The first two appear on the homepage. Use title, category, status, description, and optional date, link, and artworkId. Research Presentations also appear on the research page.
 
-Add verified club or service activities to communityProjects. Give each a title, role or status, and description. Keep plans for greeting cards, donations, awareness campaigns, and Science to Canvas in a private working document. Add entries only after the work and accompanying writing are approved.
+Review artistProfile.story with Emma before publishing. Each string is a paragraph. Edit healing.campaigns for proposals and healing.goals for targets. In healing.results use null for unknown totals, 0 for a confirmed zero, and a formatted dollar amount for money raised.
+
+Add dated entries to healing.updates with date (YYYY-MM-DD), title, description, status, optional reflection, images and phase (0 Planning, 1 Designing, 2 Engaging, 3 Fundraising, 4 Delivering, 5 Reflecting). Record only documented progress. For posters, cards, portraits or donation photos, add a title and images array to each healing.galleries entry. Each image needs src, alt and an optional caption. Use approved assets only. Empty collections stay hidden.
 
 ## Journal
 

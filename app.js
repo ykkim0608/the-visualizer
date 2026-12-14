@@ -94,18 +94,52 @@ function homeSection(title, body, href, label) {
 function homeFeatures() {
   const h = content.homepage;
   const research = content.researchProjects.find(p => p.id === h.research);
-  const award = content.exhibitionsAndAwards.find(a => a.id === h.award);
+
   const works = h.selected.map(id => content.artworks.find(a => a.id === id)).filter(Boolean);
-  const pillars = [
-    ["EXPRESS", "Art & Emotion", "Exploring human emotions through color, light, composition, and visual expression.", "portfolio", "Art Portfolio"],
-    ["UNDERSTAND", "Mind & Science", "Exploring mental fatigue, brain activation, and human experience through neuroscience.", "research", "Neuroscience & Art"],
-    ["CONNECT", "Humanity & Care", "Learning through hospital volunteering, personal reflection, and community engagement.", "journal", "Hospital Journal"]
-  ];
-  return homeSection("Making the Invisible Visible.", `<p class="eyebrow">My mission</p><p>${escapeHtml(h.mission)}</p><ul class="tags">${profile.values.map(v => `<li>${escapeHtml(v)}</li>`).join("")}</ul>`, "my-story", "Meet Emma") +
-    `<section class="wrap editorial"><h2>Art. Science. Humanity.</h2><div class="triptych">${pillars.map(([verb,title,copy,id,label]) => `<article><p class="eyebrow">${verb}</p><h3>${title}</h3><p>${copy}</p><a href="#${id}">${label}</a>${id === "journal" ? ' · <a href="#community">Community &amp; Impact</a>' : ""}</article>`).join("")}</div></section>` +
+  const project = content.healing;
+  return projectStory() +
+    homeSection(project.title, `<p class="eyebrow">Current initiative · ${escapeHtml(project.status)}</p><p>${escapeHtml(project.subtitle)}</p><p>${escapeHtml(project.introduction[1])}</p>`, "community", "Explore Art for Healing") +
     homeSection("Selected Artworks", `<div class="triptych">${works.map(a => `<a class="selected-art" href="${artworkUrl(a)}">${artworkImage(a)}<h3>${escapeHtml(a.title)}</h3></a>`).join("")}</div>`, "portfolio", "Visit the portfolio") +
     (research ? homeSection("Exploring the Fatigued Mind.", `<p class="eyebrow">${escapeHtml(research.period)} · ${escapeHtml(research.category)}</p><h3>${escapeHtml(research.title)}</h3><p>${escapeHtml(research.description)}</p><p>25 original participants · 90-minute fatigue task · 9 cortical regions</p>`, "research", "Explore the research") : "") +
-    (award ? homeSection("Honors & Recognition", `<p class="eyebrow">Regional award · 2026</p><h3>${escapeHtml(award.title)}</h3><p>${escapeHtml(award.description)}</p>`, "exhibitions", "Awards and exhibitions") : "");
+    journalHighlights() +
+    homeSection("Selected Project Milestones", content.exhibitionsAndAwards.slice(0,2).map(r =>
+      `<p><strong>${escapeHtml(r.title)}</strong> · ${escapeHtml(r.status)}</p>`).join(""), "exhibitions", "Exhibitions & Milestones");
+}
+
+function projectStory() {
+  return `<section class="story" id="my-story"><div class="wrap story-inner">
+    <div><p class="eyebrow">My Story · Emma Cheon</p><h2>Why I Started <em>The Visualizer</em></h2></div>
+    <div class="narrative">${profile.story.map(p => `<p>${escapeHtml(p)}</p>`).join("")}</div>
+  </div></section>
+  <section class="wrap editorial"><h2>My Journey</h2><ol class="pathway">
+    ${content.growth.map(([title,copy,page]) => `<li><a href="#${escapeHtml(page)}"><h3>${escapeHtml(title)} ${arrow}</h3><p>${escapeHtml(copy)}</p></a></li>`).join("")}
+  </ol></section>
+  <section class="wrap editorial vision">
+    <div><p class="eyebrow">My Mission</p><h2>Making the Invisible <em>Visible.</em></h2>
+    <p>${escapeHtml(content.homepage.mission)}</p>
+    <p class="framework">Observation → Expression → Understanding → Impact</p></div>
+    <figure><div class="venn">
+      <span>Art<small>Expression</small></span><span>Science<small>Understanding</small></span>
+      <span>Humanity<small>Compassion</small></span><strong>The<br>Visualizer</strong>
+    </div><figcaption><a href="#community">See the Unseen: Art for Healing ${arrow}</a></figcaption></figure>
+  </section>`;
+}
+
+function renderHealing() {
+  const project = content.healing;
+  const updates = [...project.updates].sort((a,b) => b.date.localeCompare(a.date));
+  main.innerHTML = `<article class="wrap page healing">
+    ${sectionIntro(project.title, project.subtitle, project.status)}
+    <div class="narrative">${project.introduction.map(p => `<p>${escapeHtml(p)}</p>`).join("")}</div>
+    <div class="campaigns">${project.campaigns.map(c => `<section><p class="eyebrow">${escapeHtml(c.status)}</p>
+      <h2>${escapeHtml(c.title)}</h2>${c.slogan ? `<p><em>${escapeHtml(c.slogan)}</em></p>` : ""}
+      <p>${escapeHtml(c.description)}</p></section>`).join("")}</div>
+    <section class="editorial"><h2>Campaign Goals</h2><ul class="tags">${project.goals.map(g => `<li>${escapeHtml(g)}</li>`).join("")}</ul></section>
+    <section class="editorial"><h2>Verified Impact</h2><dl class="impact">${Object.entries(project.results).map(([label,value]) =>
+      `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value ?? "—")}</dd></div>`).join("")}</dl><p>— indicates a result awaiting verification.</p></section>
+    ${updates.length ? `<section class="editorial"><h2>Project Updates</h2>${updates.map(u => recordCard({...u, category: project.phases[u.phase]}, {fields:[["Student Reflection","reflection"]]})).join("")}</section>` : ""}
+    ${project.galleries.filter(g => g.images?.length).map(g => `<section class="editorial"><h2>${escapeHtml(g.title)}</h2>${imageGrid(g.images)}</section>`).join("")}
+    <a class="text-link" href="#journal">Read the Hospital Journal ${arrow}</a></article>`;
 }
 
 function journalHighlights() {
@@ -146,15 +180,7 @@ function renderHome() {
     </figure>` : ""}
   </div>
   ${homeFeatures()}
-  <section class="story" id="my-story" aria-labelledby="story-title">
-    <div class="wrap story-inner">
-      <div><p class="eyebrow"><span></span> The artist</p><h2 id="story-title">Meet <em>${escapeHtml(profile.name)}.</em></h2></div>
-      <div><p>${escapeHtml(profile.introduction)}</p><p class="story-copy">${escapeHtml(profile.story)}</p><ul class="tags">${profile.values.map(value => `<li>${escapeHtml(value)}</li>`).join("")}</ul></div>
-    </div>
-    <div class="wrap journey"><h3>My Growth Journey</h3><div class="journey-grid">${content.growth.map(([title,text,page]) => `<a href="${"#" + escapeHtml(page)}"><h4>${escapeHtml(title)} ${arrow}</h4><p>${escapeHtml(text)}</p></a>`).join("")}</div></div>
-  </section>
-  ${journalHighlights()}
-  ${homeSection("Art with Purpose.", "<p>Collaborative murals, medical club learning, and a community fundraising exhibition.</p>", "community", "Community & Impact")}`;
+`;
   prepareArtworkImages(featured);
 }
 
@@ -263,7 +289,6 @@ const archiveSettings = {
     ["Experience", "experience"], ["Observation", "observation"], ["Questions", "questions"],
     ["Further exploration", "furtherExploration"], ["Personal reflection", "reflection"], ["Connection to art", "connectionToArt"]
   ] },
-  community: { collection: "communityProjects", fields: [["Reflection", "reflection"]] },
   exhibitions: { collection: "exhibitionsAndAwards", fields: [["Award information", "award"]] }
 };
 
@@ -297,24 +322,15 @@ function renderArchive(page, entry) {
   );
   const journal = page === "journal" && entry ? records.filter(r => encodeURIComponent(r.date) === entry) : records;
   main.innerHTML = `<section class="wrap page">
-    ${sectionIntro(page === "journal" ? "Beyond the White Hallways." : page === "community" ? "Art with Purpose." : info.title, page === "journal" ? "Personal observations and reflections from hospital volunteering. Junior Volunteer · St. Peter’s Hospital" : info.description, page === "journal" || page === "community" ? info.title : "")}
+    ${page === "journal" ? sectionIntro("Beyond the White Hallways.", "Personal observations and reflections from hospital volunteering. Junior Volunteer · St. Peter’s Hospital", info.title) : sectionIntro(info.title, info.description)}
+    ${page === "journal" ? '<p><a class="text-link" href="#community">Explore See the Unseen: Art for Healing →</a></p>' : ""}
     ${page === "journal" && entry ? '<a href="#journal">All journal entries</a>' : ""}
-    ${page === "exhibitions" ? `<div class="filter-list" aria-label="Filter recognition" role="group">${["All","Awards","Exhibitions","Research Presentations","Competitions"].map(c => `<button type="button" data-filter="${c}" aria-pressed="${c === "All"}">${c}</button>`).join("")}</div>` : ""}
     <div class="archive-layout ${info.topics ? "has-topics" : ""}">
       ${info.topics ? `<aside class="archive-topics"><h2>Topics</h2><ul>${info.topics.map(topic => `<li>${escapeHtml(topic)}</li>`).join("")}</ul></aside>` : ""}
       <div class="archive-records">${journal.length ? journal.map(record => recordCard(record, settings)).join("") : `<p class="empty">${escapeHtml(info.empty)}</p>`}</div>
     </div>
     ${page === "research" ? `<section class="editorial"><h2>Science Fair Presentation</h2>${content.exhibitionsAndAwards.filter(r => r.category === "Research Presentations").map(r => recordCard(r,{fields:[]})).join("")}</section><section class="editorial"><h2>Summer Programs</h2>${content.summerPrograms.map(r => recordCard(r,{fields:[["Student Reflection","reflection"]]})).join("")}</section>` : ""}
   </section>`;
-  if (page === "exhibitions") {
-    const buttons = main.querySelectorAll("[data-filter]");
-    for (const button of buttons) button.addEventListener("click", () => {
-      const category = button.dataset.filter;
-      for (const b of buttons) b.setAttribute("aria-pressed", b === button);
-      main.querySelector(".archive-records").innerHTML = records.filter(r => category === "All" || r.category === category).map(r => recordCard(r,settings)).join("");
-    });
-    if (entry) main.querySelector(".archive-records").innerHTML = records.filter(r => r.id === entry).map(r => recordCard(r,settings)).join("");
-  }
 }
 
 function setMenu(open) {
@@ -369,6 +385,9 @@ function renderRoute(moveFocus = false) {
       title = "Artwork unavailable";
       main.innerHTML = `<section class="wrap page">${sectionIntro(title)}<a class="text-link" href="#portfolio">Back to portfolio</a></section>`;
     }
+  } else if (page === "community") {
+    renderHealing();
+    title = content.healing.title;
   } else if (Object.hasOwn(archiveSettings, page)) {
     renderArchive(page, rawId);
     title = content.sections[page].title;

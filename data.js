@@ -3,16 +3,17 @@ const content = {
     name: "Emma Cheon",
     title: "The Visualizer",
     subtitle: "Visualizing the Unseen",
-    introduction: "Exploring human emotions, the mind, and experiences that are difficult to express through words, through art, scientific curiosity, and personal observation.",
-    story: "Emma Cheon is a high school student interested in art, psychology, neuroscience, biology, and medicine. The Visualizer brings these interests together in a portfolio and a journal about learning to observe more closely.",
+    story: [
+    "I have always been interested in the small details of human expression—a person's eyes, the movement of their hands, and the subtle changes in their facial expressions. These details make me wonder about the emotions and experiences that are not always expressed through words.",
+    "Through art, I began exploring these invisible aspects of human experience. Colors, light, shadows, and gestures became ways for me to express emotions such as anxiety, love, and vulnerability.",
+    "Over time, I became curious about the science behind these emotions. What happens in the brain when we experience mental fatigue? How does our mental state influence the way we perceive the world? These questions led me to explore psychology and neuroscience and conduct research using publicly available fMRI data.",
+    "My experience volunteering at St. Peter's Hospital has also encouraged me to think about the emotional experiences that may accompany physical illness and the importance of human connection in healthcare.",
+    "The Visualizer brings these interests together. It is my ongoing journey to express the unseen through art, understand it through science, and explore how creativity can bring comfort and connection to others.",
+    "I hope to make the invisible a little more visible—not only through what I create, but also through what I learn and share."
+],
     values: ["Observation", "Curiosity", "Creativity", "Empathy"],
     featuredArtworkId: "love-and-devotion",
     instagram: "https://www.instagram.com/yomi_168/",
-    journey: [
-      { title: "Making art", text: "Exploring emotions through color, light, and gesture.", href: "#portfolio" },
-      { title: "Asking questions", text: "Looking for connections between neuroscience and visual art.", href: "#research" },
-      { title: "Learning through service", text: "Making space for reflection on volunteering and community engagement.", href: "#journal" }
-    ]
   },
   categories: [
     "Portraits & Human Emotions",
@@ -40,15 +41,10 @@ const content = {
       description: "Personal reflections on volunteering at St. Peter’s Hospital.",
       empty: "Journal entries will appear here when they are ready to share."
     },
-    community: {
-      title: "Community & Impact",
-      description: "A space to document community engagement through art and service.",
-      empty: "Project updates will appear here when they are ready to share."
-    },
+    community: { title: "Art for Healing" },
     exhibitions: {
-      title: "Exhibitions & Awards",
-      description: "An archive for exhibitions, gallery participation, awards, and artistic recognition.",
-      empty: "Verified exhibition and award records will appear here."
+      title: "Exhibitions & Milestones",
+      description: "Where the project meets a wider audience, from a science fair to a community exhibition."
     }
   },
   artworks: [
@@ -117,46 +113,20 @@ const content = {
   artisticProcesses: [],
   homepage: {
     "hero": "Exploring the unseen dimensions of human experience through art, neuroscience, and personal observation.",
-    "mission": "Not every human experience can be explained through words. Through art, scientific inquiry, and personal observation, I want to explore the emotions and experiences that often go unseen.",
+    "mission": "Making invisible human experiences visible through art, neuroscience, and compassion.",
     "selected": [
       "love-and-devotion",
       "anxiety-collage",
       "human-features-collage"
     ],
-    "research": "mental-fatigue",
-    "award": "karene-faul"
+    "research": "mental-fatigue"
   },
   growth: [
-    [
-      "Discovering Art",
-      "Explore Emma’s paintings and collages.",
-      "portfolio"
-    ],
-    [
-      "Looking Beyond Appearance",
-      "Anxiety uses an eye and an imagined room to suggest a feeling.",
-      "artwork/anxiety-collage"
-    ],
-    [
-      "Exploring the Human Mind",
-      "Nine cortical regions frame a study of mental fatigue.",
-      "research"
-    ],
-    [
-      "Learning Through Service",
-      "Read reflections on learning everyday tasks at St. Peter’s Hospital.",
-      "journal"
-    ],
-    [
-      "Connecting Art and Science",
-      "Explore the visual patterns in Emma’s secondary analysis.",
-      "research"
-    ],
-    [
-      "Art with Purpose",
-      "Emma submitted two artworks to a community fundraising exhibition.",
-      "community"
-    ]
+    ["Discovering the Unseen", "Notice a glance, a gesture, or a change in expression.", "artwork/human-features-collage"],
+    ["Expressing Through Art", "Explore Anxiety, Human Features, and Love and Devotion.", "portfolio"],
+    ["Understanding the Mind", "Study mental fatigue through neuroscience and fMRI data.", "research"],
+    ["Learning Through Service", "Reflect on moments of connection at St. Peter’s Hospital.", "journal"],
+    ["Turning Art into Action", "Develop See the Unseen: Art for Healing.", "community"]
   ],
   summerPrograms: [
     {
@@ -281,90 +251,49 @@ const content = {
       ]
     }
   ],
-  communityProjects: [
-    {
-      "title": "National Art Honor Society",
-      "status": "Member",
-      "description": "Collaborative art activities include working on murals with fellow students."
+  healing: {
+    title: "See the Unseen: Art for Healing",
+    subtitle: "Bringing art, hope, and human connection into healthcare spaces.",
+    status: "In Progress",
+    introduction: [
+      "See the Unseen: Art for Healing is an ongoing initiative within The Visualizer that explores how creativity can bring comfort, encouragement, and human connection to patients.",
+      "Through handmade cards, portrait fundraising, and potential support for hospital art programs, this initiative aims to connect student artists with meaningful opportunities to serve others."
+    ],
+    campaigns: [
+      { title: "$1 = 2 Cards", status: "Proposed", slogan: "$1 = 2 Cards = 2 Messages of Hope", description: "The plan is to invite students to contribute $1 so student artists can make two handmade cards. Five card designs are complete. Collaboration with the National Art Honor Society is planned, and patient delivery would follow a hospital-approved process." },
+      { title: "Portraits for Patients", status: "Proposed", slogan: "Get your portrait drawn. Help bring art to patients.", description: "Student artists would sketch portraits in 5–10 minutes during school lunch periods or events, with a suggested donation of $2–5." },
+      { title: "Art for Healing Donation", status: "Proposed", description: "The goal is to offer funds or approved supplies to St. Peter’s Hospital Foundation or another hospital-approved program." },
+      { title: "Thriver’s Therapeutic Art Studio", status: "Exploring Collaboration Opportunities", description: "The next step is to ask hospital staff which supplies the studio needs and how students might help organize an approved supply donation." }
+    ],
+    goals: ["300–500 handmade cards", "$300–500 from portraits"],
+    results: {
+      "Cards Created": null,
+      "Cards Delivered": null,
+      "Funds Raised": null,
+      "Student Participants": null,
+      "Art Supplies Donated": null,
+      "Hospital Programs Supported": null
     },
-    {
-      "title": "Medical Club",
-      "period": "Since November 2024",
-      "status": "Member",
-      "description": "Activities include student mental health and suicide prevention education, medical terminology, anatomy activities, and learning from healthcare professionals."
-    },
-    {
-      "title": "The 3x3 at Arlene’s",
-      "status": "Submitted",
-      "category": "Exhibitions",
-      "description": "Emma submitted two original works exploring nature and anxiety to this community fundraising exhibition.",
-      "link": "https://www.atelieratarlenes.com/3x3-at-arlene-s"
-    }
-  ],
+    phases: ["Planning", "Designing", "Engaging", "Fundraising", "Delivering", "Reflecting"],
+    updates: [],
+    galleries: []
+  },
   exhibitionsAndAwards: [
     {
-      "id": "karene-faul",
-      "artworkId": "beauty-of-nature",
-      "title": "The Karene Faul Memorial Award",
-      "date": "2026-03-21",
-      "status": "Award Recipient",
-      "category": "Awards",
-      "description": "Beauty of Nature received this regional award at Albany Center Gallery’s 27th Annual High School Regional Juried Exhibition, March 21 – April 24, 2026.",
-      "award": "Of 515 original submissions, 127 were initially selected. The exhibition brought together 126 works by 109 students from 27 high schools.",
-      "link": "https://albanycentergallery.org/27HSR",
-      "linkLabel": "Albany Center Gallery exhibition record"
+        "title": "The 3x3 at Arlene’s",
+        "status": "Submitted",
+        "category": "Exhibitions",
+        "description": "Emma submitted two original works exploring nature and anxiety to this community fundraising exhibition.",
+        "link": "https://www.atelieratarlenes.com/3x3-at-arlene-s"
     },
     {
-      "title": "Hartwick College Regional High School Art Exhibition",
-      "period": "2026",
-      "status": "Exhibited",
-      "category": "Exhibitions",
-      "description": "Emma’s work was exhibited at Hartwick College’s regional high school exhibition.",
-      "link": "https://www.hartwick.edu/about-us/stories/hartwick-college-showcases-regional-high-school-art-in-annual-exhibition/"
-    },
-    {
-      "title": "Scholastic Art & Writing Awards",
-      "period": "2025",
-      "status": "Award Recipient",
-      "category": "Awards",
-      "description": "Regional recognition in art."
-    },
-    {
-      "title": "Scholastic Art & Writing Awards",
-      "period": "December 2026",
-      "status": "Submitted",
-      "category": "Competitions",
-      "description": "Drawing and Short Story entries submitted."
-    },
-    {
-      "title": "The 3x3 at Arlene’s",
-      "status": "Submitted",
-      "category": "Exhibitions",
-      "description": "Emma submitted two original works exploring nature and anxiety to this community fundraising exhibition.",
-      "link": "https://www.atelieratarlenes.com/3x3-at-arlene-s"
-    },
-    {
-      "title": "ARTEFFECT",
-      "status": "Submitted",
-      "category": "Competitions",
-      "description": "Emma submitted a drawing about an unsung hero through her art class.",
-      "link": "https://www.arteffectlmc.org/"
-    },
-    {
-      "title": "Bow Seat Ocean Awareness Contest",
-      "status": "Submitted",
-      "category": "Competitions",
-      "description": "An entry in the writing category.",
-      "link": "https://bowseat.org/programs/ocean-awareness-contest/contest-overview/"
-    },
-    {
-      "title": "Greater Capital Region Science and Engineering Fair",
-      "date": "2026-03-28",
-      "status": "Presented",
-      "category": "Research Presentations",
-      "description": "Emma presented Mental Fatigue and Brain Activation at GCRSEF.",
-      "link": "https://www.gcrsef.org/",
-      "images": []
+        "title": "Greater Capital Region Science and Engineering Fair",
+        "date": "2026-03-28",
+        "status": "Presented",
+        "category": "Research Presentations",
+        "description": "Emma presented Mental Fatigue and Brain Activation at GCRSEF.",
+        "link": "https://www.gcrsef.org/",
+        "images": []
     }
-  ]
+]
 };
