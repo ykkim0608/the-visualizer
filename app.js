@@ -101,6 +101,7 @@ function homeFeatures() {
     homeSection(project.title, `<p class="eyebrow">Current initiative · ${escapeHtml(project.status)}</p><p>${escapeHtml(project.subtitle)}</p><p>${escapeHtml(project.introduction[1])}</p>`, "community", "Explore Art for Healing") +
     homeSection("Selected Artworks", `<div class="triptych">${works.map(a => `<a class="selected-art" href="${artworkUrl(a)}">${artworkImage(a)}<h3>${escapeHtml(a.title)}</h3></a>`).join("")}</div>`, "portfolio", "Visit the portfolio") +
     (research ? homeSection("Exploring the Fatigued Mind.", `<p class="eyebrow">${escapeHtml(research.period)} · ${escapeHtml(research.category)}</p><h3>${escapeHtml(research.title)}</h3><p>${escapeHtml(research.description)}</p><p>25 original participants · 90-minute fatigue task · 9 cortical regions</p>`, "research", "Explore the research") : "") +
+    `<div class="wrap">${bookFeature()}</div>` +
     journalHighlights() +
     recognitionHighlights();
 }
@@ -136,12 +137,19 @@ function artworkRecognition(artwork) {
 }
 
 function projectStory() {
+  const work = content.artworks.find(a => a.id === "human-features-collage");
+  const photos = profile.storyPhotos.length ? profile.storyPhotos : work ? [{src: work.image, alt: work.alt, caption: work.title + " · " + work.artist}] : [];
   return `<section class="story" id="my-story"><div class="wrap story-inner">
-    <div><p class="eyebrow">My Story · Emma Cheon</p><h2>Why I Started <em>The Visualizer</em></h2></div>
-    <div class="narrative">${profile.story.map(p => `<p>${escapeHtml(p)}</p>`).join("")}</div>
+    <div class="narrative"><p class="eyebrow">My Story · Emma Cheon</p><h2>Why I Started <em>The Visualizer.</em></h2>
+      ${profile.storyQuote ? `<p class="story-quote"><em>${escapeHtml(profile.storyQuote)}</em></p>` : ""}
+      <p>${escapeHtml(profile.story[0])}</p><p>${escapeHtml(content.homepage.mission)}</p>
+      <a class="text-link" href="#story">Read My Story &amp; Mission ${arrow}</a></div>
+    ${imageGrid(photos, "carousel")}
   </div></section>
-  <section class="wrap editorial"><h2>My Journey</h2><ol class="pathway">
-    ${content.growth.map(([title,copy,page]) => `<li><a href="#${escapeHtml(page)}"><h3>${escapeHtml(title)} ${arrow}</h3><p>${escapeHtml(copy)}</p></a></li>`).join("")}
+  <section class="wrap editorial"><h2>My Growth Journey</h2><ol class="pathway">
+    ${content.growth.map(stage => `<li><a href="#${escapeHtml(stage.page)}"><h3>${escapeHtml(stage.title)} ${arrow}</h3>
+    ${stage.period ? `<time>${escapeHtml(stage.period)}</time>` : ""}<p>${escapeHtml(stage.description)}</p></a>
+    ${imageGrid(stage.images, "carousel")}</li>`).join("")}
   </ol></section>
   <section class="wrap editorial vision">
     <div><p class="eyebrow">My Mission</p><h2>Making the Invisible <em>Visible.</em></h2>
@@ -159,21 +167,22 @@ function renderHealing() {
   const updates = [...project.updates].sort((a,b) => b.date.localeCompare(a.date));
   main.innerHTML = `<article class="wrap page healing">
     ${sectionIntro(project.title, project.subtitle, project.status)}
+    ${imageGrid(project.banner, "banner")}
     <div class="narrative">${project.introduction.map(p => `<p>${escapeHtml(p)}</p>`).join("")}</div>
     <div class="campaigns">${project.campaigns.map(c => `<section><p class="eyebrow">${escapeHtml(c.status)}</p>
       <h2>${escapeHtml(c.title)}</h2>${c.slogan ? `<p><em>${escapeHtml(c.slogan)}</em></p>` : ""}
-      <p>${escapeHtml(c.description)}</p></section>`).join("")}</div>
+      <p>${escapeHtml(c.description)}</p>${imageGrid(c.images, c.layout)}</section>`).join("")}</div>
     <section class="editorial"><h2>Campaign Goals</h2><ul class="tags">${project.goals.map(g => `<li>${escapeHtml(g)}</li>`).join("")}</ul></section>
     <section class="editorial"><h2>Verified Impact</h2><dl class="impact">${Object.entries(project.results).map(([label,value]) =>
       `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value ?? "—")}</dd></div>`).join("")}</dl><p>— indicates a result awaiting verification.</p></section>
     ${updates.length ? `<section class="editorial"><h2>Project Updates</h2>${updates.map(u => recordCard({...u, category: project.phases[u.phase]}, {fields:[["Student Reflection","reflection"]]})).join("")}</section>` : ""}
-    ${project.galleries.filter(g => g.images?.length).map(g => `<section class="editorial"><h2>${escapeHtml(g.title)}</h2>${imageGrid(g.images)}</section>`).join("")}
+    ${project.galleries.filter(g => g.images?.length).map(g => `<section class="editorial"><h2>${escapeHtml(g.title)}</h2>${imageGrid(g.images, g.layout)}</section>`).join("")}
     <a class="text-link" href="#journal">Read the Hospital Journal ${arrow}</a></article>`;
 }
 
 function journalHighlights() {
   const recent = [...content.hospitalJournal].sort((a,b) => b.date.localeCompare(a.date)).slice(0,3);
-  return homeSection("Beyond the White Hallways.", `<p>Personal observations and reflections from hospital volunteering.</p><div class="triptych">${recent.map(j => `<article><time>${dateLabel(j.date)}</time><h3><a href="#journal/${encodeURIComponent(j.date)}">${escapeHtml(j.title)}</a></h3></article>`).join("")}</div>`, "journal", "Read the hospital journal");
+  return homeSection("From My Hospital Journal", `<p>Personal observations and reflections from hospital volunteering.</p><div class="triptych">${recent.map(j => `<article><time>${dateLabel(j.date)}</time><h3><a href="#journal/${encodeURIComponent(j.date)}">${escapeHtml(j.title)}</a></h3></article>`).join("")}</div>`, "journal", "Read the hospital journal");
 }
 
 function researchCharts(project) {
@@ -235,6 +244,7 @@ function renderGallery() {
   const section = content.sections.portfolio;
   main.innerHTML = `<section class="wrap page">
     ${sectionIntro(section.title, section.description)}
+    ${imageGrid(section.banner, "banner")}
     <div class="filter-list" role="group" aria-label="Filter artworks">${["", ...content.categories].map(category =>
       `<button type="button" data-category="${escapeHtml(category)}" aria-pressed="${category === activeCategory}">${escapeHtml(category || "All Artworks")}</button>`).join("")}</div>
     <p id="gallery-count" class="eyebrow gallery-count" role="status"></p>
@@ -268,9 +278,118 @@ function textBlocks(fields) {
   ).join("");
 }
 
-function imageGrid(images) {
+function imageGrid(images, layout = "grid") {
   if (!images?.length) return "";
-  return `<div class="image-grid">${images.map(image => `<figure><img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}" loading="lazy">${image.caption ? `<figcaption>${escapeHtml(image.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`;
+  const carousel = layout === "carousel" && images.length > 1;
+  const controls = carousel ? `<div class="photo-controls">
+    <button type="button" data-step="-1" aria-label="Previous photo">←</button>
+    <button type="button" data-step="1" aria-label="Next photo">→</button></div>` : "";
+  return `<div class="photos">${controls}<div class="image-grid ${escapeHtml(layout)}">
+    ${images.map(photo => {
+      const caption = [photo.caption, dateLabel(photo.date), photo.project].filter(Boolean).join(" · ");
+      return `<figure><button type="button" class="photo-open" aria-label="Enlarge ${escapeHtml(photo.alt)}">
+        <img src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.alt)}" loading="lazy"></button>
+        ${caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ""}</figure>`;
+    }).join("")}</div></div>`;
+}
+
+main.addEventListener("click", event => {
+  const trigger = event.target.closest(".photo-open, [data-step]");
+  if (!trigger) return;
+  if (trigger.dataset.step) {
+    const track = trigger.closest(".photos").querySelector(".carousel");
+    const slides = [...track.children];
+    const current = slides.findIndex(slide => slide.offsetLeft >= track.scrollLeft - 1);
+    const next = (current + Number(trigger.dataset.step) + slides.length) % slides.length;
+    track.scrollLeft = slides[next].offsetLeft;
+    return;
+  }
+  const photo = trigger.querySelector("img");
+  openViewer({ image: photo.src, alt: photo.alt, title: trigger.nextElementSibling?.textContent || photo.alt }, trigger);
+});
+
+function bookFeature(detail = false) {
+  const book = content.book;
+  const local = location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+  const cover = imageGrid(book.cover, "carousel") || (local ? `<div class="proof-cover">
+    <small>Concept cover · Local preview</small><strong>${escapeHtml(book.title)}</strong>
+    <em>${escapeHtml(book.subtitle)}</em><span>${escapeHtml(book.author)}</span></div>` : "");
+  const tag = detail ? "h1" : "h3";
+  return `<section class="editorial book-feature ${cover ? "paired" : ""}">
+    ${cover}<div>${detail ? '<p class="eyebrow">About the Book</p>' : '<h2 class="book-origin">From Journal to Book</h2>'}
+    <p class="eyebrow">${escapeHtml(book.status)}</p>
+    <${tag}>${escapeHtml(book.title)}</${tag}><p class="book-sub"><em>${escapeHtml(book.subtitle)}</em></p>
+    <p>Written and illustrated by ${escapeHtml(book.author)}</p><p>${escapeHtml(detail ? book.description : book.feature)}</p>
+    <a class="text-link" href="${detail ? "#journal" : "#book"}">${detail ? "Read the Hospital Journal" : "Explore the Book Project"} ${arrow}</a></div></section>`;
+}
+
+function bookList(title, entries, intro = "") {
+  if (!entries.length) return "";
+  return `<section class="editorial"><h2>${title}</h2>${intro}<ol class="book-list">
+    ${entries.map(item => `<li><div class="eyebrow">${escapeHtml([dateLabel(item.date), item.status].filter(Boolean).join(" · "))}</div>
+      <h3>${escapeHtml(item.title)}</h3>
+      ${item.description ? `<p>${escapeHtml(item.description)}</p>` : ""}
+      ${item.sourceTitle ? `<a class="text-link" href="#journal/${item.date}">Read the journal entry · ${escapeHtml(item.sourceTitle)}</a>` : ""}
+      ${item.excerpt ? `<blockquote>${escapeHtml(item.excerpt)}</blockquote>` : ""}
+      ${imageGrid(item.images, item.layout)}</li>`).join("")}</ol></section>`;
+}
+
+function bookFacts(title, fields, links = "") {
+  const rows = Object.entries(fields).filter(([,value]) => value);
+  if (!rows.length && !links) return "";
+  return `<section class="editorial"><h2>${title}</h2><dl class="book-facts">${rows.map(([key,value]) =>
+    `<div><dt>${escapeHtml(key)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>${links}</section>`;
+}
+
+function renderJournal(entry) {
+  const info = content.sections.journal;
+  const entries = [...content.hospitalJournal].sort((a,b) => b.date.localeCompare(a.date));
+  const selected = entries.find(item => item.date === entry);
+  const card = item => recordCard(item, archiveSettings.journal);
+  if (selected) {
+    main.innerHTML = `<article class="wrap page"><a class="text-link back-link" href="#journal/reflections">← Journal &amp; Reflections</a>
+      <h1>Hospital Journal</h1>
+      ${card(selected)}<p><a class="text-link" href="#book">From Journal to Book ${arrow}</a></p></article>`;
+    return;
+  }
+  main.innerHTML = `<article class="wrap page">
+    ${sectionIntro(info.title, info.description, "Junior Volunteer · St. Peter’s Hospital")}
+    ${imageGrid(info.banner, "banner")}
+    <section class="editorial" id="volunteer"><h2>My Volunteer Journey</h2>
+      <p>${escapeHtml(info.journey)}</p><a class="text-link" href="#community">Art for Healing ${arrow}</a></section>
+    ${info.photos.length ? `<section class="editorial"><h2>Activity Photo Gallery</h2>${imageGrid(info.photos, "carousel")}</section>` : ""}
+    <section class="editorial" id="reflections"><h2>Journal &amp; Reflections</h2>
+      <div class="archive-records">${entries.map(card).join("")}</div></section>
+    ${bookFeature()}
+  </article>`;
+}
+
+function selectedEssays(book) {
+  return book.essays.map(selection => {
+    const source = content.hospitalJournal.find(item => item.date === selection.journalDate);
+    if (!source) return selection;
+    return { title: selection.title || source.title, date: source.date, sourceTitle: source.title,
+      excerpt: source.essay?.[0], images: source.illustrations };
+  });
+}
+
+function renderBook() {
+  const book = content.book;
+  const links = book.status === "Published" && book.publication["Publication date"]
+    ? Object.entries(book.purchase).filter(([,url]) => url.startsWith("https://")).map(([label,url]) =>
+      `<a class="text-link" href="${escapeHtml(url)}">${escapeHtml(label)} ${arrow}</a>`).join(" ") : "";
+  main.innerHTML = `<article class="wrap page book">${bookFeature(true)}
+    <section class="editorial"><h2>From Journal to Book</h2><p>${escapeHtml(book.process)}</p>
+      <a class="text-link" href="#journal/reflections">Journal &amp; Reflections ${arrow}</a></section>
+    ${book.motivation.length ? textBlocks([["Why I Am Writing This Book", book.motivation]]) : ""}
+    ${book.updates.length ? bookFacts("Planned Book Format", book.format) : ""}
+    ${bookList("Selected Essays", selectedEssays(book), "<p>Proposed titles and reflection dates</p>")}
+    <section class="editorial"><h2>Original Artwork &amp; Illustrations</h2>
+      ${book.illustrations.length ? imageGrid(book.illustrations, "carousel") : "<p>Emma plans to pair the essays with her own drawings and artwork.</p>"}</section>
+    ${bookList("Behind the Book", book.updates) || bookFacts("Behind the Book · Planned Format", book.format)}
+    ${bookList("Publication Journey", book.stages, "<p>Planned stages from journal to publication</p>")}
+    ${bookFacts("Publication &amp; Distribution", book.publication, links) || '<section class="editorial"><h2>Publication &amp; Distribution</h2><p>The book is in development. A release date has yet to be announced.</p></section>'}
+    ${bookList("Community Outreach", book.outreach) || '<section class="editorial"><h2>Community Outreach</h2><p>Community outreach is a planned stage of the book project.</p><a class="text-link" href="#community">Explore Art for Healing →</a></section>'}</article>`;
 }
 
 function renderArtwork(artwork) {
@@ -293,6 +412,7 @@ function renderArtwork(artwork) {
       </aside>
     </div>
     ${artwork.image ? artworkRecognition(artwork) : ""}
+    ${imageGrid(artwork.images, artwork.layout)}
     <div class="artwork-writing">
       ${artwork.statement?.length ? `<section><h2>Artist statement</h2><blockquote>${artwork.statement.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join("")}<cite>— ${escapeHtml(artwork.artist)}</cite></blockquote></section>` : ""}
       ${artwork.symbolism?.length ? `<section><h2>Color &amp; symbolism</h2><dl class="symbolism">${artwork.symbolism.map(item => `<div><dt><span aria-hidden="true" style="--swatch:${/^#[a-f0-9]{6}$/i.test(item.tone) ? item.tone : "#b08075"}"></span>${escapeHtml(item.element)}</dt><dd>${escapeHtml(item.meaning)}</dd></div>`).join("")}</dl></section>` : ""}
@@ -327,7 +447,7 @@ function recordCard(record, settings) {
   const linkedArt = record.artworkId && content.artworks.find(a => a.id === record.artworkId);
   const status = escapeHtml(record.status || "");
   const relatedRecord = record.relatedId && content.exhibitionsAndAwards.find(r => r.id === record.relatedId);
-  const photos = [...(record.image ? [{ src: record.image, alt: record.alt || record.title }] : []), ...(record.images || []), record.artworkImage, record.certificateImage, ...(record.exhibitionPhotos || [])].filter(Boolean);
+  const photos = [...(record.image ? [{ src: record.image, alt: record.alt || record.title }] : []), ...(record.images || []), ...(record.illustrations || []), record.artworkImage, record.certificateImage, ...(record.exhibitionPhotos || [])].filter(Boolean);
   return `<article class="record">
     <div class="record-header"><div>
       ${date ? `<time datetime="${escapeHtml(record.date)}" class="eyebrow">${date}</time>` : record.period ? `<p class="eyebrow">${escapeHtml(record.period)}</p>` : ""}
@@ -338,7 +458,7 @@ function recordCard(record, settings) {
     ${record.description ? `<p>${escapeHtml(record.description)}</p>` : ""}
     ${linkedArt ? `<a href="${artworkUrl(linkedArt)}">View ${escapeHtml(linkedArt.title)}</a>` : ""}
     ${relatedRecord ? `<p>${recognitionLink(relatedRecord)}</p>` : ""}
-    ${imageGrid(photos)}
+    ${imageGrid(photos, record.layout)}
     ${record.essay?.length ? `<div class="essay">${record.essay.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join("")}</div>` : ""}
     ${textBlocks(settings.fields.map(([label, field]) => [label, record[field]]))}
     ${settings.collection === "researchProjects" ? researchCharts(record) : ""}
@@ -353,12 +473,11 @@ function renderArchive(page, entry) {
   const records = [...content[settings.collection]].sort((first, second) =>
     String(second.date || "").localeCompare(String(first.date || ""))
   );
-  const filtered = entry ? records.filter(record => encodeURIComponent(page === "journal" ? record.date : record.id) === entry) : records;
-  const visibleRecords = page === "journal" || (page === "exhibitions" && filtered.length) ? filtered : records;
+  const filtered = entry ? records.filter(record => encodeURIComponent(record.id) === entry) : records;
+  const visibleRecords = page === "exhibitions" && filtered.length ? filtered : records;
   main.innerHTML = `<section class="wrap page">
-    ${page === "journal" ? sectionIntro("Beyond the White Hallways.", "Personal observations and reflections from hospital volunteering. Junior Volunteer · St. Peter’s Hospital", info.title) : sectionIntro(info.title, info.description)}
-    ${page === "journal" ? '<p><a class="text-link" href="#community">Explore See the Unseen: Art for Healing →</a></p>' : ""}
-    ${page === "journal" && entry ? '<a href="#journal">All journal entries</a>' : ""}
+    ${sectionIntro(info.title, info.description)}
+    ${imageGrid(info.banner, "banner")}
     ${page === "exhibitions" && entry ? '<a class="text-link back-link" href="#exhibitions">← All Exhibitions &amp; Awards</a>' : ""}
     <div class="archive-layout ${info.topics ? "has-topics" : ""}">
       ${info.topics ? `<aside class="archive-topics"><h2>Topics</h2><ul>${info.topics.map(topic => `<li>${escapeHtml(topic)}</li>`).join("")}</ul></aside>` : ""}
@@ -369,6 +488,7 @@ function renderArchive(page, entry) {
 }
 
 function setMenu(open) {
+  if (!open) toggleJournal(false);
   menu.setAttribute("aria-expanded", String(open));
   navigation.classList.toggle("is-open", open);
 }
@@ -378,6 +498,11 @@ navigation.addEventListener("click", event => {
   if (event.target.closest("a")) setMenu(false);
 });
 document.querySelector(".site-header").addEventListener("keydown", event => {
+  if (event.key === "Escape" && !journalLinks.hidden) {
+    toggleJournal(false);
+    journalToggle.focus();
+    return;
+  }
   if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
     setMenu(false);
     menu.focus();
@@ -392,8 +517,24 @@ document.querySelector(".skip").addEventListener("click", event => {
 });
 
 navigation.innerHTML = `<ul>${Object.entries(content.sections).map(([id, section]) =>
-  `<li><a href="#${id}">${escapeHtml(section.title)}</a></li>`
+  id === "journal" ? `<li class="journal-menu"><a href="#journal">Hospital Journal</a>
+    <button type="button" aria-label="Hospital Journal submenu" aria-expanded="false" aria-controls="journal-links">⌄</button>
+    <ul id="journal-links" hidden>
+      <li><a href="#journal/volunteer">Volunteer Experiences</a></li>
+      <li><a href="#journal/reflections">Journal &amp; Reflections</a></li>
+      <li><a href="#book">Beyond the White Hallways</a></li>
+    </ul></li>` : `<li><a href="#${id}">${escapeHtml(section.title)}</a></li>`
 ).join("")}</ul>`;
+const journalToggle = navigation.querySelector(".journal-menu button");
+const journalLinks = navigation.querySelector("#journal-links");
+function toggleJournal(open) {
+  journalLinks.hidden = !open;
+  journalToggle.setAttribute("aria-expanded", String(open));
+}
+journalToggle.addEventListener("click", () => toggleJournal(journalLinks.hidden));
+document.addEventListener("click", event => {
+  if (!event.target.closest(".journal-menu")) toggleJournal(false);
+});
 document.querySelector("[data-instagram]").href = profile.instagram;
 
 function renderRoute(moveFocus = false) {
@@ -420,6 +561,19 @@ function renderRoute(moveFocus = false) {
       title = "Artwork unavailable";
       main.innerHTML = `<section class="wrap page">${sectionIntro(title)}<a class="text-link" href="#portfolio">Back to portfolio</a></section>`;
     }
+  } else if (page === "story") {
+    active = "home";
+    title = "Why I Started The Visualizer";
+    main.innerHTML = `<article class="wrap page">${sectionIntro(title, content.homepage.mission, profile.name)}
+      <div class="narrative">${profile.story.map(p => `<p>${escapeHtml(p)}</p>`).join("")}</div>
+      ${imageGrid(profile.storyPhotos, "carousel")}<a class="text-link" href="#my-story">Back to My Story</a></article>`;
+  } else if (page === "book") {
+    active = "journal";
+    renderBook();
+    title = content.book.title;
+  } else if (page === "journal") {
+    renderJournal(rawId);
+    title = content.sections.journal.title;
   } else if (page === "community") {
     renderHealing();
     title = content.healing.title;
@@ -436,8 +590,9 @@ function renderRoute(moveFocus = false) {
     else link.removeAttribute("aria-current");
   });
   document.title = title ? `${title} — ${profile.title}` : `${profile.title} — ${profile.name}`;
-  if (page === "my-story") {
-    const story = document.querySelector("#my-story");
+  const target = page === "my-story" ? "my-story" : page === "journal" && ["volunteer", "reflections"].includes(rawId) ? rawId : "";
+  if (target) {
+    const story = document.getElementById(target);
     story.scrollIntoView();
     if (moveFocus) {
       story.setAttribute("tabindex", "-1");

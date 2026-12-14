@@ -3,6 +3,8 @@ const content = {
     name: "Emma Cheon",
     title: "The Visualizer",
     subtitle: "Visualizing the Unseen",
+    storyQuote: "Not everything we feel can be expressed through words.",
+    storyPhotos: [],
     story: [
     "I have always been interested in the small details of human expression—a person's eyes, the movement of their hands, and the subtle changes in their facial expressions. These details make me wonder about the emotions and experiences that are not always expressed through words.",
     "Through art, I began exploring these invisible aspects of human experience. Colors, light, shadows, and gestures became ways for me to express emotions such as anxiety, love, and vulnerability.",
@@ -38,6 +40,9 @@ const content = {
     },
     journal: {
       title: "Hospital Journal",
+      banner: [],
+      photos: [],
+      journey: "In April 2026, Emma’s first notes at St. Peter’s Hospital described replacing glove boxes and finding supplies. Later entries follow the small decisions behind a greeting, a question for a nurse, or a moment of listening.",
       description: "Personal reflections on volunteering at St. Peter’s Hospital.",
       empty: "Journal entries will appear here when they are ready to share."
     },
@@ -129,11 +134,41 @@ const content = {
     "research": "mental-fatigue"
   },
   growth: [
-    ["Discovering the Unseen", "Notice a glance, a gesture, or a change in expression.", "artwork/human-features-collage"],
-    ["Expressing Through Art", "Explore Anxiety, Human Features, and Love and Devotion.", "portfolio"],
-    ["Understanding the Mind", "Study mental fatigue through neuroscience and fMRI data.", "research"],
-    ["Learning Through Service", "Reflect on moments of connection at St. Peter’s Hospital.", "journal"],
-    ["Turning Art into Action", "Develop See the Unseen: Art for Healing.", "community"]
+    {
+      "title": "Discovering Art",
+      "description": "Notice a glance, a gesture, or a change in expression.",
+      "page": "artwork/human-features-collage",
+      "period": "",
+      "images": []
+    },
+    {
+      "title": "Expressing the Unseen",
+      "description": "Explore Anxiety, Human Features, and Love and Devotion.",
+      "page": "portfolio",
+      "period": "",
+      "images": []
+    },
+    {
+      "title": "Exploring the Human Mind",
+      "description": "Study mental fatigue through neuroscience and fMRI data.",
+      "page": "research",
+      "period": "",
+      "images": []
+    },
+    {
+      "title": "Learning Through Service",
+      "description": "Reflect on moments of connection at St. Peter’s Hospital.",
+      "page": "journal",
+      "period": "",
+      "images": []
+    },
+    {
+      "title": "Turning Art into Action",
+      "description": "Develop See the Unseen: Art for Healing.",
+      "page": "community",
+      "period": "",
+      "images": []
+    }
   ],
   summerPrograms: [
     {
@@ -258,7 +293,53 @@ const content = {
       ]
     }
   ],
+  book: {
+    title: "Beyond the White Hallways",
+    subtitle: "A Teen Volunteer's Journey Through a Hospital",
+    author: "Emma Cheon",
+    status: "In Development",
+    description: "An illustrated collection of personal essays exploring the everyday experiences, quiet moments, and human connections encountered through hospital volunteering.",
+    feature: "What began as a journal documenting my experiences as a hospital volunteer is gradually becoming a collection of personal essays and original artwork.",
+    process: "Emma is selecting and editing reflections from her hospital journal for Beyond the White Hallways. Her original artwork and illustrations will accompany the essays, tracing the experience of volunteering from April 2026 onward.",
+    outreach: [],
+    motivation: [],
+    cover: [],
+    format: {
+      Language: "English",
+      Genre: "Personal essays and illustrated memoir",
+      Essays: "Approximately 25–35",
+      "Essay length": "Approximately 200–800 words",
+      "Target length": "Approximately 100–150 pages",
+      Illustrations: "Emma’s original artwork",
+      Organization: "Chronological reflections beginning in April 2026"
+    },
+    essays: [
+      { title: "The Room with the Glove Boxes", journalDate: "2026-04-15" },
+      { title: "Three Hours of Sleep", date: "2026-09-23" },
+      { title: "The Curtain", date: "2026-10-15" },
+      { title: "How Are You Doing?", date: "2026-10-21" },
+      { title: "Learning to Say Hello", date: "2026-10-22" }
+    ],
+    illustrations: [],
+    updates: [],
+    stages: [
+      { title: "Hospital Journal Collection" },
+      { title: "Manuscript Development" },
+      { title: "Original Illustrations" },
+      { title: "Book Design and Editing" },
+      { title: "Proof Copy Review" },
+      { title: "Publishing" },
+      { title: "Distribution and Community Outreach" }
+    ],
+    publication: {
+      "Publication date": "", "Publisher or imprint": "", "Paperback ISBN": "",
+      "IngramSpark distribution": "", "Local bookstores": "", "Library availability": "",
+      "Author events": "", "Hospital book donations": ""
+    },
+    purchase: { Paperback: "", Kindle: "" }
+  },
   healing: {
+    banner: [],
     title: "See the Unseen: Art for Healing",
     subtitle: "Bringing art, hope, and human connection into healthcare spaces.",
     status: "In Progress",

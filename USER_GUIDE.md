@@ -5,7 +5,7 @@
 1. Save an approved original image in artworks/ with a short, lowercase filename. Preserve its proportions and color. Copy an existing object in the artworks array in data.js.
 2. Give it a unique id, title, artist, category, summary, image path, and descriptive alt text. Use statement for Emma’s exact paragraphs. Update the statement array when revising the writing. Leave uncertain dates or details empty.
 3. For Beauty of Nature, add the original image and Emma’s approved description when available. Edit the existing beauty-of-nature entry to preserve its links.
-4. Set artistProfile.featuredArtworkId for the hero and homepage.selected for the selected works. Edit homepage.hero, homepage.mission, artistProfile.story, and growth for the introduction and journey. Each growth entry holds a heading, description, and destination.
+4. Set artistProfile.featuredArtworkId for the hero and homepage.selected for the selected works. Edit homepage.hero, homepage.mission, artistProfile.story, and growth for the introduction and journey. Each growth entry accepts title, description, page, period and images. The first image is the main photograph.
 
 ## Research and figures
 
@@ -33,3 +33,21 @@ Open index.html or start the local server described in README.md. Refresh after 
 
 Once the local preview is approved, open this repository in GitHub Desktop. In Changes, review each diff and asset, select the intended files, enter a summary, and choose Commit to the current branch. Check the destination remote and branch, then choose Push origin. After GitHub Pages deploys, open the published project URL and repeat the navigation check.
 
+
+## Photographs and captions
+
+Review permission and remove location and identifying metadata before copying anything into photos/ or book/. Keep private originals outside the repository. Use the relevant story, research, hospital, art-for-healing, exhibitions or awards subfolder. Use process/ for sketches and studies. Inspect the full-size image for private information.
+
+Each photo array accepts objects like this example. Replace every example value with verified content.
+
+```js
+{ src: "photos/story/example.jpg", alt: "Describe what is visible", caption: "Approved caption", date: "YYYY-MM-DD", project: "Project name" }
+```
+
+Only src and alt are required. Edit caption to change the text beneath the image. Add objects separated by commas. Set artistProfile.storyPhotos to replace the original artwork beside the introduction. Review storyQuote and story with Emma before release. Use sections.research.banner or another section’s banner for a wide strip. Use healing.banner for Art for Healing. In campaigns, artworks, archive records, healing.galleries and updates, use images and set layout to grid, featured, carousel or banner. Use featured for one image. Click an image to enlarge and Escape to close.
+
+## Book Project
+
+Edit book.title, subtitle, author, description and format. Confirm provisional text with Emma. Put approved cover files in book/cover/ and list them in book.cover. Use book.motivation for approved paragraphs. In book.essays use journalDate to reference an existing hospitalJournal date. The first approved paragraph and illustrations come from that entry. An optional title gives the proposed book title. For a proposed piece without public writing, use title and date only. Replace date with journalDate once the related journal entry is approved. Keep edited manuscripts outside Git. Use sections.journal.banner and sections.journal.photos for approved volunteer images, illustrations on individual entries, book.feature for the homepage description, and book.outreach for documented outreach. Keep full unpublished essays elsewhere.
+
+Add art to book.illustrations using book/illustrations/. Document writing, selection, editing, illustration, cover design, proofs and production in book.updates with title, date, description and images from book/photos/. Each book.stages entry can also include status, date, description and images. Leave unverified fields empty. Enter verified distribution details in book.publication. Only after release set status to Published, enter Publication date and add approved HTTPS links under purchase.
